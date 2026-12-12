@@ -28,7 +28,7 @@ As skills vêm junto com o app da Tapper no diretório de apps do ChatGPT. Conec
 ### Claude Code
 
 ```
-/plugin marketplace add OWNER/tapper-manager-skills
+/plugin marketplace add code-pill/tapper-manager-skills
 /plugin install tapper-manager@tapper-manager-skills
 ```
 
@@ -37,7 +37,7 @@ O plugin já traz o servidor MCP da Tapper. Na primeira chamada, o Claude abre a
 ### Gemini CLI
 
 ```
-gemini extensions install https://github.com/OWNER/tapper-manager-skills
+gemini extensions install https://github.com/code-pill/tapper-manager-skills
 ```
 
 A extensão traz o servidor MCP da Tapper, as skills e o `GEMINI.md` com as regras comuns.
