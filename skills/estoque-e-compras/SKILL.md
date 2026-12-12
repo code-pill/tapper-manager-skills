@@ -58,7 +58,7 @@ Não invente quantidade. Contagem e perda gravam o número enviado no saldo da l
   - o dono passou as quantidades contadas, mas não pediu para lançar (por exemplo, numa conversa sobre compras) → proponha com `propor_mudanca`, `acao: "contagem"` e `dados: {itens: [{item, quantidade, unidade}]}`.
 - **Perda:**
   - o dono conta que algo estragou e pede para lançar → pedido direto: `lancar_perda`, simulando antes;
-  - o dono contou a perda, mas não pediu para lançar → `propor_mudanca` com `acao: "perda"` e `dados: {motivo, itens: [{item, quantidade, unidade}]}`. O motivo é vencido, estragado, uso_interno ou outro.
+  - o dono contou a perda, mas não pediu para lançar → `propor_mudanca` com `acao: "perda"` e `dados: {motivo_perda, itens: [{item, quantidade, unidade}]}`. O motivo_perda é vencido, estragado, uso_interno ou outro; o motivo de fora é o porquê da proposta.
 - Se a perda deixar o saldo negativo, sugira ao dono uma contagem.
 
 ## O que propor e o que não propor
