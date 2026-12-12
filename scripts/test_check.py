@@ -96,6 +96,16 @@ class CheckTest(unittest.TestCase):
         errors = self.errors()
         self.assertTrue(any("pedido direto do dono" in e for e in errors), errors)
 
+    def test_rejects_price_skill_without_unknown_margin(self):
+        self.write("precos-e-margem", skill("precos-e-margem", "Preço e margem da loja.", "Leia `ver_gerente`."))
+        errors = self.errors()
+        self.assertTrue(any("Sem ficha técnica a margem desse item é desconhecida" in e for e in errors), errors)
+
+    def test_rejects_manager_skill_without_routine(self):
+        self.write("gerente-da-loja", skill("gerente-da-loja", "Revisão da loja.", "Leia `ver_gerente`."))
+        errors = self.errors()
+        self.assertTrue(any("## Rotina" in e for e in errors), errors)
+
     def test_rejects_empty_skills(self):
         errors = self.errors()
         self.assertTrue(any("no skills found" in e for e in errors), errors)

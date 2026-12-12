@@ -9,6 +9,10 @@ CODE = re.compile(r"`([^`\n]+)`")
 IDENT = re.compile(r"^[a-z][a-z0-9_]*$")
 DIRECT = "pedido direto do dono"
 MAX_BODY_LINES = 500
+REQUIRED = {
+    "precos-e-margem": ["Sem ficha técnica a margem desse item é desconhecida"],
+    "gerente-da-loja": ["## Rotina"],
+}
 
 
 def tool_names(tools_path):
@@ -52,6 +56,9 @@ def check_skill(path, tools):
     for word in BANNED:
         if word in lowered:
             errors.append(f"{where}: description uses banned word '{word}'")
+    for text in REQUIRED.get(folder, []):
+        if text not in body:
+            errors.append(f"{where}: missing required text '{text}'")
     lines = body.count("\n")
     if lines >= MAX_BODY_LINES:
         errors.append(f"{where}: body has {lines} lines (under {MAX_BODY_LINES})")
