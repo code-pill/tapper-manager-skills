@@ -7,11 +7,16 @@ BANNED = ["confirme", "use antes", "só use", "use para", "você deve", "sempre"
 NAME = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 CODE = re.compile(r"`([^`\n]+)`")
 IDENT = re.compile(r"^[a-z][a-z0-9_]*$")
-DIRECT = "pedido direto do dono"
+RULES = "references/regras-do-gerente.md"
+RULES_REQUIRED = ["pedido direto do dono", "o gerente não decide a própria proposta"]
 MAX_BODY_LINES = 500
 REQUIRED = {
     "precos-e-margem": ["Sem ficha técnica a margem desse item é desconhecida"],
-    "gerente-da-loja": ["## Rotina"],
+    "gerente-da-loja": ["## Rotina", "o gerente não decide a própria proposta"],
+    "promocoes-e-cupons": ["A promoção automática não escolhe dia da semana", "dias_semana"],
+    "estoque-e-compras": ["Não invente quantidade", "uso_interno"],
+    "clientes-e-retorno": ["inativo_dias", "limite_por_cliente", "orcamento_centavos"],
+    "qualidade-da-operacao": ["não mostra o tempo de entrega por hora"],
 }
 
 
@@ -37,13 +42,28 @@ def split(text):
     return meta, text[end + 5:]
 
 
-def check_skill(path, tools):
+def frontmatter_errors(where, meta):
+    errors = []
+    for key, value in meta.items():
+        if value[:1] in (">", "|"):
+            errors.append(f"{where}: {key} must be a single line, not a block")
+        elif value[:1] not in ("'", '"') and (": " in value or " #" in value):
+            errors.append(f"{where}: {key} has ': ' or ' #'; rewrite it")
+    return errors
+
+
+def check_skill(path, tools, rules):
     folder = path.parent.name
     where = f"skills/{folder}/SKILL.md"
     meta, body = split(path.read_text(encoding="utf-8"))
     if meta is None:
         return [f"{where}: missing frontmatter"]
-    errors = []
+    errors = frontmatter_errors(where, meta)
+    copy = path.parent / RULES
+    if not copy.exists():
+        errors.append(f"skills/{folder}/{RULES}: missing copy of {RULES}")
+    elif copy.read_text(encoding="utf-8") != rules:
+        errors.append(f"skills/{folder}/{RULES}: differs from {RULES}")
     name = meta.get("name", "")
     if not (1 <= len(name) <= 64) or not NAME.match(name):
         errors.append(f"{where}: invalid name '{name}'")
@@ -76,14 +96,16 @@ def check(root, tools_path):
     errors = []
     if not tools:
         errors.append(f"{tools_path}: no TOOL_ROLES found")
-    rules = root / "references" / "regras-do-gerente.md"
-    if not rules.exists() or DIRECT not in rules.read_text(encoding="utf-8"):
-        errors.append(f"references/regras-do-gerente.md: missing '{DIRECT}'")
+    rules_path = root / RULES
+    rules = rules_path.read_text(encoding="utf-8") if rules_path.exists() else ""
+    for text in RULES_REQUIRED:
+        if text not in rules:
+            errors.append(f"{RULES}: missing '{text}'")
     skills = sorted((root / "skills").glob("*/SKILL.md"))
     if not skills:
         errors.append("no skills found")
     for path in skills:
-        errors.extend(check_skill(path, tools))
+        errors.extend(check_skill(path, tools, rules))
     return errors
 
 

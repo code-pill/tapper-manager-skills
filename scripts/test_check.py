@@ -29,7 +29,7 @@ pub const TAPI_TOOL_ROLES: &[(&str, &[&str])] = &[
 ];
 """
 
-RULES = "# Regras\n\nUm pedido direto do dono vai pela ferramenta direta.\n"
+RULES = "# Regras\n\nUm pedido direto do dono vai pela ferramenta direta.\nO dono aprova ou recusa as propostas; o gerente não decide a própria proposta.\n"
 
 
 def skill(name, description, body):
@@ -49,10 +49,13 @@ class CheckTest(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def write(self, folder, text):
+    def write(self, folder, text, rules=True):
         path = self.root / "skills" / folder
         path.mkdir(parents=True)
         (path / "SKILL.md").write_text(text)
+        if rules:
+            (path / "references").mkdir()
+            (path / "references" / "regras-do-gerente.md").write_text(RULES)
 
     def errors(self):
         return self.check.check(self.root, self.tools)
@@ -105,6 +108,34 @@ class CheckTest(unittest.TestCase):
         self.write("gerente-da-loja", skill("gerente-da-loja", "Revisão da loja.", "Leia `ver_gerente`."))
         errors = self.errors()
         self.assertTrue(any("## Rotina" in e for e in errors), errors)
+
+    def test_rejects_block_scalar_description(self):
+        text = "---\nname: precos\ndescription: >\n  Sempre que o dono pedir, você deve usar.\n---\n\nLeia `ver_gerente`.\n"
+        self.write("precos", text)
+        errors = self.errors()
+        self.assertTrue(any("single line" in e for e in errors), errors)
+
+    def test_rejects_description_with_colon_space(self):
+        self.write("precos", skill("precos", "Preço: margem da loja.", "Leia `ver_gerente`."))
+        errors = self.errors()
+        self.assertTrue(any("': '" in e for e in errors), errors)
+
+    def test_rejects_rules_without_owner_decides(self):
+        (self.root / "references" / "regras-do-gerente.md").write_text("Um pedido direto do dono.\n")
+        self.write("precos", skill("precos", "Preço e margem da loja.", "Leia `ver_gerente`."))
+        errors = self.errors()
+        self.assertTrue(any("o gerente não decide a própria proposta" in e for e in errors), errors)
+
+    def test_rejects_skill_without_rules_copy(self):
+        self.write("precos", skill("precos", "Preço e margem da loja.", "Leia `ver_gerente`."), rules=False)
+        errors = self.errors()
+        self.assertTrue(any("references/regras-do-gerente.md" in e and "skills/precos" in e for e in errors), errors)
+
+    def test_rejects_stale_rules_copy(self):
+        self.write("precos", skill("precos", "Preço e margem da loja.", "Leia `ver_gerente`."))
+        (self.root / "skills" / "precos" / "references" / "regras-do-gerente.md").write_text("velho\n")
+        errors = self.errors()
+        self.assertTrue(any("differs" in e and "skills/precos" in e for e in errors), errors)
 
     def test_rejects_empty_skills(self):
         errors = self.errors()

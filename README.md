@@ -51,6 +51,8 @@ python3 scripts/check.py --tools ../mcp-server/src/tools/mod.rs
 
 A checagem confere o formato de cada skill e se toda ferramenta citada existe no servidor MCP.
 
+As regras comuns ficam em `references/regras-do-gerente.md` e cada skill leva uma cópia em `skills/<nome>/references/`, para a skill funcionar sozinha em qualquer plataforma. Depois de mudar as regras, rode `scripts/sync_rules.sh`; a checagem falha se alguma cópia ficar diferente.
+
 ## Licença
 
 MIT.

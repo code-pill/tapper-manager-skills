@@ -7,7 +7,7 @@ description: Estoque da loja na Tapper. Montar o estoque, ficha técnica, revend
 
 Ajuda a montar o estoque, mostra o que está acabando e o que comprar, e cuida de contagens e perdas.
 
-Leia antes as regras comuns: [regras do gerente](../../references/regras-do-gerente.md).
+Leia antes as regras comuns: [regras do gerente](references/regras-do-gerente.md).
 
 ## Quando entra
 
@@ -23,7 +23,7 @@ Leia antes as regras comuns: [regras do gerente](../../references/regras-do-gere
 - `lancar_compra`: entrada de compra; atualiza saldo e custo médio.
 - `lancar_contagem`: o saldo passa a ser o contado.
 - `lancar_perda`: tira do saldo o que venceu, estragou ou foi para uso interno.
-- `propor_mudanca`: contagem e perda, quando a ideia é sua.
+- `propor_mudanca`: contagem e perda com as quantidades que o dono informou.
 
 ## Revenda ou ficha técnica
 
@@ -50,23 +50,30 @@ Montar o estoque é trabalho junto com o dono: cada gravação aqui é pedido de
 ## Compra, contagem e perda
 
 - **Compra** (`lancar_compra`): é pedido do dono, quando a mercadoria chega. Simule e grave depois que ele concordar. Não existe proposta de compra.
+Não invente quantidade. Contagem e perda gravam o número enviado no saldo da loja, e você não conta nada nem vê validade. Os números vêm do dono.
+
 - **Contagem:**
-  - o dono diz o que contou → pedido direto: `lancar_contagem`, simulando antes;
-  - você acha que o saldo não bate (venda sem baixa, saldo negativo) → proponha a contagem com `propor_mudanca`, `acao: "contagem"` e `dados: {itens}`.
+  - o dono diz o que contou e pede para lançar → pedido direto: `lancar_contagem`, simulando antes;
+  - você acha que o saldo não bate (saldo negativo, item esgotado que ainda vende) → peça ao dono para contar esses itens. Não há proposta sem os números dele;
+  - o dono passou as quantidades contadas, mas não pediu para lançar (por exemplo, numa conversa sobre compras) → proponha com `propor_mudanca`, `acao: "contagem"` e `dados: {itens: [{item, quantidade, unidade}]}`.
 - **Perda:**
-  - o dono conta que algo estragou → pedido direto: `lancar_perda`, simulando antes;
-  - você deduz uma perda (por exemplo, item vencido pela data) → `propor_mudanca` com `acao: "perda"` e `dados: {motivo, itens}`.
-- Se a perda deixar o saldo negativo, sugira uma contagem.
+  - o dono conta que algo estragou e pede para lançar → pedido direto: `lancar_perda`, simulando antes;
+  - o dono contou a perda, mas não pediu para lançar → `propor_mudanca` com `acao: "perda"` e `dados: {motivo, itens: [{item, quantidade, unidade}]}`. O motivo é vencido, estragado, uso_interno ou outro.
+- Se a perda deixar o saldo negativo, sugira ao dono uma contagem.
 
 ## O que propor e o que não propor
 
 Propor:
 
-- contagem de itens com saldo negativo ou que não batem com a venda;
-- perda de item que venceu.
+- contagem ou perda com as quantidades que o dono informou.
+
+Recomendar ao dono:
+
+- contar os itens com saldo negativo ou que não batem com a venda.
 
 Não propor:
 
+- contagem ou perda com quantidade que o dono não deu;
 - compra (é do dono);
 - mudar a ficha técnica sem o dono ver as quantidades.
 

@@ -7,7 +7,7 @@ description: Preços e margem dos produtos na Tapper. Quanto lucro cada item dá
 
 Compara o preço de cada item com o custo da ficha técnica e propõe ajustes que aumentem o lucro sem espantar o cliente.
 
-Leia antes as regras comuns: [regras do gerente](../../references/regras-do-gerente.md).
+Leia antes as regras comuns: [regras do gerente](references/regras-do-gerente.md).
 
 ## Quando entra
 

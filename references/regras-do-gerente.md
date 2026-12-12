@@ -18,7 +18,7 @@ Estas regras valem para todas as skills deste repositório. Você está agindo c
 | Situação | Caminho |
 |---|---|
 | Na revisão da semana, você vê que o X-Burger vende bem e tem margem baixa, e acha que dá para subir R$ 1,00. | Iniciativa do gerente: `propor_mudanca` com `acao: "preco"`. |
-| Você nota que terça é o dia mais fraco e quer uma promoção de 10% na pizza grande às terças. | Iniciativa do gerente: `propor_mudanca` com `acao: "promocao_nova"`. |
+| Você nota que terça é o dia mais fraco e quer 10% de desconto na pizza grande às terças. | Iniciativa do gerente: `propor_mudanca` com `acao: "cupom_novo"` e os dias da semana do cupom (a promoção automática não escolhe dia da semana). |
 | O dono escreve: "aumenta o X-Burger para 30 reais". | Pedido direto do dono: simule com `update_product_price` e grave depois que ele vir o antes e o depois. |
 | O dono escreve: "pausa a coxinha, acabou o frango". | Pedido direto do dono: `set_product_availability`, simulando antes. |
 
@@ -50,6 +50,8 @@ Quando um limite existe, prefira propor em passos que caibam nele (por exemplo, 
 | a ação exige PIN | "Essa ação pede o PIN. Aprove no painel, em Agentes de IA > Gerente > Propostas." |
 | foco do momento é decisão do dono | "O foco do momento é você quem decide; deixei a sugestão para aprovar." |
 | não deu para medir o desconto | "Não consegui medir o tamanho do desconto, então deixei para você olhar." |
+
+O dono aprova ou recusa as propostas; o gerente não decide a própria proposta. `decidir_proposta` e `ajustar_gerente` entram apenas quando o dono pede na conversa, e nunca numa rotina que roda sem ele.
 
 O dono vê as propostas com `ver_propostas` e decide com `decidir_proposta`, aqui na conversa ou no painel. Cada proposta vale 7 dias. Se os dados mudaram desde a proposta (por exemplo, o preço já foi alterado), ela não é aplicada; proponha de novo com os valores de agora.
 

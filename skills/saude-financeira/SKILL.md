@@ -7,7 +7,7 @@ description: Saúde financeira da loja na Tapper. Quanto sobrou no mês, lucro d
 
 Mostra ao dono quanto a loja vende, quanto gasta e quanto sobra, e aponta o que está fora do padrão. Esta skill só lê: nenhuma ferramenta de escrita entra aqui.
 
-Leia antes as regras comuns: [regras do gerente](../../references/regras-do-gerente.md).
+Leia antes as regras comuns: [regras do gerente](references/regras-do-gerente.md).
 
 ## Quando entra
 

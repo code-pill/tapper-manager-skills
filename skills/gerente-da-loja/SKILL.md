@@ -7,7 +7,7 @@ description: Gerente de IA da loja na Tapper. Revisão da loja, como está minha
 
 Porta de entrada do gerente de IA. Faz a revisão completa da loja e entrega no máximo 3 ações, em ordem de lucro estimado, como propostas para o dono.
 
-Leia antes as regras comuns: [regras do gerente](../../references/regras-do-gerente.md).
+Leia antes as regras comuns: [regras do gerente](references/regras-do-gerente.md).
 
 ## Quando entra
 
@@ -46,8 +46,8 @@ Para um assunto só (preço, promoção, estoque…), a skill da área vai mais 
    - `ver_estoque` com a visão acabando, se a loja usa estoque.
 6. **Travas de reputação.** Se o cancelamento ou o atraso estiverem altos, a primeira ação é resolver a operação (skill `qualidade-da-operacao`), não promoção.
 7. **Escolha no máximo 3 ações.** Ordene pelo lucro estimado em reais por mês. Respeite o foco do momento quando houver. Para cada uma:
-   - se é uma mudança que a Tapper aplica (preço, pausa, destaques, promoção, cupom, contagem, perda, foco), simule com `propor_mudanca` e `simular: true`, depois grave a proposta;
-   - se não é (upsell, combo, texto, foto, despesa, horário), descreva a ação para o dono fazer ou pedir.
+   - se é uma mudança que a Tapper aplica (preço, pausa, destaques, promoção, cupom, foco), simule com `propor_mudanca` e `simular: true`, depois grave a proposta;
+   - se não é (upsell, combo, texto, foto, despesa, horário, contagem de estoque), descreva a ação para o dono fazer ou pedir.
 8. **Resumo.** Feche com o resumo (veja **Como falar com o dono**).
 
 ## Rotina
@@ -65,6 +65,7 @@ Se a plataforma não deixa a tarefa agendada usar o app da Tapper, combine um le
 - não faça perguntas abertas que travem a rotina; decida com as regras e os números;
 - termine em propostas gravadas com `propor_mudanca` e num resumo;
 - não use as ferramentas diretas de escrita: toda mudança vai como proposta;
+- não aprove nem recuse propostas e não mude as regras: o gerente não decide a própria proposta, então `decidir_proposta` e `ajustar_gerente` ficam de fora da rotina;
 - com mais de uma loja e nenhuma indicada, revise todas, separadas.
 
 ## O que propor e o que não propor
@@ -75,7 +76,7 @@ Propor:
 - pausa de item que dá prejuízo ou que acabou;
 - destaques para os itens de maior lucro;
 - promoção ou cupom para o dia mais fraco ou para trazer de volta quem sumiu, se a operação aguenta;
-- contagem quando o estoque não bate.
+- pedir ao dono uma contagem quando o estoque não bate (skill `estoque-e-compras`).
 
 Não propor:
 

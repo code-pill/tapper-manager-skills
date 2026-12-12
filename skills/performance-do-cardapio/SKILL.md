@@ -7,7 +7,7 @@ description: Desempenho do cardápio na Tapper. O que mais vende, o que não ven
 
 Mostra o que vende e dá lucro e o que só ocupa espaço, e sugere destaques, upsell, combos, textos, fotos e pausas.
 
-Leia antes as regras comuns: [regras do gerente](../../references/regras-do-gerente.md).
+Leia antes as regras comuns: [regras do gerente](references/regras-do-gerente.md).
 
 ## Quando entra
 
