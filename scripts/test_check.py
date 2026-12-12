@@ -1,0 +1,105 @@
+import importlib.util
+import pathlib
+import tempfile
+import unittest
+
+HERE = pathlib.Path(__file__).resolve().parent
+
+
+def load_check():
+    spec = importlib.util.spec_from_file_location("check", HERE / "check.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+TOOLS = """pub const TOOL_ROLES: &[(&str, &[&str])] = &[
+    ("ver_gerente", &["read_manager"]),
+    ("propor_mudanca", &["read_manager"]),
+    (
+        "update_menu_texts",
+        &[
+            "update_products",
+        ],
+    ),
+];
+
+pub const TAPI_TOOL_ROLES: &[(&str, &[&str])] = &[
+    ("list_payment_methods", &["read_payments"]),
+];
+"""
+
+RULES = "# Regras\n\nUm pedido direto do dono vai pela ferramenta direta.\n"
+
+
+def skill(name, description, body):
+    return f"---\nname: {name}\ndescription: {description}\n---\n\n{body}\n"
+
+
+class CheckTest(unittest.TestCase):
+    def setUp(self):
+        self.check = load_check()
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = pathlib.Path(self.tmp.name)
+        (self.root / "references").mkdir()
+        (self.root / "references" / "regras-do-gerente.md").write_text(RULES)
+        self.tools = self.root / "mod.rs"
+        self.tools.write_text(TOOLS)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def write(self, folder, text):
+        path = self.root / "skills" / folder
+        path.mkdir(parents=True)
+        (path / "SKILL.md").write_text(text)
+
+    def errors(self):
+        return self.check.check(self.root, self.tools)
+
+    def test_rejects_unknown_tool(self):
+        self.write("precos", skill("precos", "Preço e margem da loja.", "Leia `estoque_saldo` e `ver_gerente`."))
+        errors = self.errors()
+        self.assertTrue(any("estoque_saldo" in e for e in errors), errors)
+        self.assertFalse(any("ver_gerente" in e for e in errors), errors)
+
+    def test_rejects_banned_word_in_description(self):
+        self.write("precos", skill("precos", "Sempre que o dono falar de preço.", "Leia `ver_gerente`."))
+        errors = self.errors()
+        self.assertTrue(any("sempre" in e for e in errors), errors)
+
+    def test_rejects_name_not_matching_folder(self):
+        self.write("precos", skill("precos-e-margem", "Preço e margem da loja.", "Leia `ver_gerente`."))
+        errors = self.errors()
+        self.assertTrue(any("precos-e-margem" in e for e in errors), errors)
+
+    def test_accepts_valid_skill(self):
+        self.write(
+            "precos",
+            skill("precos", "Preço e margem da loja.", "Leia `ver_gerente`, depois `propor_mudanca` e `update_menu_texts`."),
+        )
+        self.assertEqual(self.errors(), [])
+
+    def test_rejects_tapi_only_tool(self):
+        self.write("precos", skill("precos", "Preço e margem da loja.", "Leia `list_payment_methods`."))
+        errors = self.errors()
+        self.assertTrue(any("list_payment_methods" in e for e in errors), errors)
+
+    def test_rejects_long_body(self):
+        self.write("precos", skill("precos", "Preço e margem da loja.", "linha\n" * 500))
+        errors = self.errors()
+        self.assertTrue(any("500" in e for e in errors), errors)
+
+    def test_rejects_rules_without_direct_request(self):
+        (self.root / "references" / "regras-do-gerente.md").write_text("# Regras\n")
+        self.write("precos", skill("precos", "Preço e margem da loja.", "Leia `ver_gerente`."))
+        errors = self.errors()
+        self.assertTrue(any("pedido direto do dono" in e for e in errors), errors)
+
+    def test_rejects_empty_skills(self):
+        errors = self.errors()
+        self.assertTrue(any("no skills found" in e for e in errors), errors)
+
+
+if __name__ == "__main__":
+    unittest.main()

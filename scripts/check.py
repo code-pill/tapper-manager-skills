@@ -1,0 +1,98 @@
+import argparse
+import pathlib
+import re
+import sys
+
+BANNED = ["confirme", "use antes", "só use", "use para", "você deve", "sempre"]
+NAME = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+CODE = re.compile(r"`([^`\n]+)`")
+IDENT = re.compile(r"^[a-z][a-z0-9_]*$")
+DIRECT = "pedido direto do dono"
+MAX_BODY_LINES = 500
+
+
+def tool_names(tools_path):
+    text = pathlib.Path(tools_path).read_text(encoding="utf-8")
+    block = re.search(r"pub const TOOL_ROLES[^=]*=\s*&\[(.*?)\n\];", text, re.S)
+    if not block:
+        return set()
+    return set(re.findall(r'\(\s*"([a-z_]+)",', block.group(1)))
+
+
+def split(text):
+    if not text.startswith("---\n"):
+        return None, text
+    end = text.find("\n---\n", 4)
+    if end < 0:
+        return None, text
+    meta = {}
+    for line in text[4:end].splitlines():
+        key, sep, value = line.partition(":")
+        if sep:
+            meta[key.strip()] = value.strip()
+    return meta, text[end + 5:]
+
+
+def check_skill(path, tools):
+    folder = path.parent.name
+    where = f"skills/{folder}/SKILL.md"
+    meta, body = split(path.read_text(encoding="utf-8"))
+    if meta is None:
+        return [f"{where}: missing frontmatter"]
+    errors = []
+    name = meta.get("name", "")
+    if not (1 <= len(name) <= 64) or not NAME.match(name):
+        errors.append(f"{where}: invalid name '{name}'")
+    if name != folder:
+        errors.append(f"{where}: name '{name}' differs from folder '{folder}'")
+    description = meta.get("description", "")
+    if not (1 <= len(description) <= 1024):
+        errors.append(f"{where}: description has {len(description)} chars (1-1024)")
+    lowered = description.lower()
+    for word in BANNED:
+        if word in lowered:
+            errors.append(f"{where}: description uses banned word '{word}'")
+    lines = body.count("\n")
+    if lines >= MAX_BODY_LINES:
+        errors.append(f"{where}: body has {lines} lines (under {MAX_BODY_LINES})")
+    for token in sorted(set(CODE.findall(body))):
+        if not IDENT.match(token):
+            continue
+        if "_" in token and token not in tools:
+            errors.append(f"{where}: unknown tool `{token}`")
+    return errors
+
+
+def check(root, tools_path):
+    root = pathlib.Path(root)
+    tools = tool_names(tools_path)
+    errors = []
+    if not tools:
+        errors.append(f"{tools_path}: no TOOL_ROLES found")
+    rules = root / "references" / "regras-do-gerente.md"
+    if not rules.exists() or DIRECT not in rules.read_text(encoding="utf-8"):
+        errors.append(f"references/regras-do-gerente.md: missing '{DIRECT}'")
+    skills = sorted((root / "skills").glob("*/SKILL.md"))
+    if not skills:
+        errors.append("no skills found")
+    for path in skills:
+        errors.extend(check_skill(path, tools))
+    return errors
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--tools", required=True)
+    parser.add_argument("--root", default=pathlib.Path(__file__).resolve().parent.parent)
+    args = parser.parse_args()
+    errors = check(args.root, args.tools)
+    for error in errors:
+        print(error)
+    if errors:
+        sys.exit(1)
+    count = len(list(pathlib.Path(args.root).glob("skills/*/SKILL.md")))
+    print(f"{count} skills ok")
+
+
+if __name__ == "__main__":
+    main()
