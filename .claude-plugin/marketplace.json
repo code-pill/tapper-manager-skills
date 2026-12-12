@@ -1,0 +1,13 @@
+{
+  "name": "tapper-manager-skills",
+  "description": "Plugins da Tapper para o Claude.",
+  "owner": {"name": "Tapper"},
+  "plugins": [
+    {
+      "name": "tapper-manager",
+      "source": "./",
+      "description": "Gerente de IA da sua loja na Tapper: skills de gestão (lucro, cardápio, preços, promoções, clientes, estoque, finanças).",
+      "version": "0.2.0"
+    }
+  ]
+}

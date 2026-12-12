@@ -1,0 +1,10 @@
+{
+  "name": "tapper-manager",
+  "version": "0.2.0",
+  "description": "Gerente de IA da sua loja na Tapper: skills de gestão (lucro, cardápio, preços, promoções, clientes, estoque, finanças).",
+  "author": {"name": "Tapper"},
+  "license": "MIT",
+  "mcpServers": {
+    "tapper": {"type": "http", "url": "https://mcp.tapper.com.br/mcp"}
+  }
+}

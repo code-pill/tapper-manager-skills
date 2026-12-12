@@ -1,0 +1,9 @@
+{
+  "name": "tapper-manager",
+  "version": "0.2.0",
+  "description": "Gerente de IA da sua loja na Tapper: skills de gestão (lucro, cardápio, preços, promoções, clientes, estoque, finanças).",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "tapper": {"httpUrl": "https://mcp.tapper.com.br/mcp"}
+  }
+}
