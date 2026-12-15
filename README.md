@@ -9,8 +9,8 @@ O assistente usa as ferramentas do servidor MCP da Tapper (`https://mcp.tapper.c
 | Skill | Para quê |
 |---|---|
 | `gerente-da-loja` | Revisão completa da loja e as 3 ações mais importantes da semana. Ensina a montar a rotina semanal. |
-| `saude-financeira` | Resultado do mês, despesas fora do padrão, ponto de equilíbrio. Só leitura. |
-| `precos-e-margem` | Preço contra o custo da ficha técnica e ajustes dentro do limite. |
+| `saude-financeira` | Resultado do mês, despesas fora do padrão, ponto de equilíbrio, perdas de estoque e quanto do faturamento entra no imposto. |
+| `precos-e-margem` | Lucro e CMV de cada prato por canal, meta de CMV de 33% a 35%, simulação de preço e ajustes dentro do limite. |
 | `performance-do-cardapio` | O que vende e dá lucro, destaques, adicionais, combos, textos e fotos. |
 | `promocoes-e-cupons` | Quando fazer promoção ou cupom e se valeu a pena. |
 | `clientes-e-retorno` | Quem parou de pedir e como trazer de volta. |
