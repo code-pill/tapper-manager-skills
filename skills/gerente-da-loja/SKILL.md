@@ -25,6 +25,7 @@ Para um assunto só (preço, promoção, estoque…), a skill da área vai mais 
 - `ajustar_gerente`: mudar o foco ou baixar a autonomia, quando o dono pede.
 - `sales_summary`: faturamento, pedidos e ticket médio, com o período anterior.
 - `finance_result`: quanto sobrou no mês.
+- `ver_margem`: CMV e lucro por canal, pratos que dão prejuízo e custos que subiram.
 - `menu_performance`: curva ABC e itens parados.
 - `inactive_customers`: clientes que sumiram.
 - `cancellations_report` e `operations_report`: cancelamentos, atrasos e horários.
@@ -40,15 +41,17 @@ Para um assunto só (preço, promoção, estoque…), a skill da área vai mais 
 5. **Números da semana e do mês:**
    - `sales_summary` dos últimos 7 dias, com a comparação;
    - `finance_result` do mês;
+   - `ver_margem` com a visão resumo (CMV e lucro por canal) e com a visão custo_subindo (pratos cujo custo subiu);
    - `menu_performance` dos últimos 30 dias;
    - `cancellations_report` e `operations_report` dos últimos 30 dias;
    - `inactive_customers`;
    - `ver_estoque` com a visão acabando, se a loja usa estoque.
-6. **Travas de reputação.** Se o cancelamento ou o atraso estiverem altos, a primeira ação é resolver a operação (skill `qualidade-da-operacao`), não promoção.
-7. **Escolha no máximo 3 ações.** Ordene pelo lucro estimado em reais por mês. Respeite o foco do momento quando houver. Para cada uma:
+6. **Margem.** Entram como candidatos às 3 ações: prato que dá prejuízo, CMV da loja acima de 35% e prato cujo custo passou de 35%. A meta é CMV de 33% a 35% na loja (skill `precos-e-margem`). Ranqueie pelo lucro em reais por mês que a correção traz, tirado de `simular_preco`. Diga quanto das vendas tem custo conhecido; com pouco custo conhecido, a ação mais útil pode ser montar a ficha dos pratos que mais vendem.
+7. **Travas de reputação.** Se o cancelamento ou o atraso estiverem altos, a primeira ação é resolver a operação (skill `qualidade-da-operacao`), não promoção.
+8. **Escolha no máximo 3 ações.** Ordene pelo lucro estimado em reais por mês. Respeite o foco do momento quando houver. Para cada uma:
    - se é uma mudança que a Tapper aplica (preço, pausa, destaques, promoção, cupom, foco), simule com `propor_mudanca` e `simular: true`, depois grave a proposta;
    - se não é (upsell, combo, texto, foto, despesa, horário, contagem de estoque), descreva a ação para o dono fazer ou pedir.
-8. **Resumo.** Feche com o resumo (veja **Como falar com o dono**).
+9. **Resumo.** Feche com o resumo (veja **Como falar com o dono**).
 
 ## Rotina
 
@@ -72,7 +75,8 @@ Se a plataforma não deixa a tarefa agendada usar o app da Tapper, combine um le
 
 Propor:
 
-- ajuste de preço em item que vende bem e tem margem baixa, dentro do limite;
+- ajuste de preço em prato que vende bem e está acima da meta de CMV, dentro do limite;
+- correção de prato que dá prejuízo em algum canal;
 - pausa de item que dá prejuízo ou que acabou;
 - destaques para os itens de maior lucro;
 - promoção ou cupom para o dia mais fraco ou para trazer de volta quem sumiu, se a operação aguenta;

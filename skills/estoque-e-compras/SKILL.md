@@ -24,6 +24,7 @@ Leia antes as regras comuns: [regras do gerente](references/regras-do-gerente.md
 - `lancar_contagem`: o saldo passa a ser o contado.
 - `lancar_perda`: tira do saldo o que venceu, estragou ou foi para uso interno.
 - `propor_mudanca`: contagem e perda com as quantidades que o dono informou.
+- `ver_margem` com a visão custo_subindo: pratos cujo custo subiu com a compra.
 
 ## Revenda ou ficha técnica
 
@@ -50,6 +51,7 @@ Montar o estoque é trabalho junto com o dono: cada gravação aqui é pedido de
 ## Compra, contagem e perda
 
 - **Compra** (`lancar_compra`): é pedido do dono, quando a mercadoria chega. Simule e grave depois que ele concordar. Não existe proposta de compra.
+- **Depois da compra:** chame `ver_margem` com a visão custo_subindo. Se algum prato passou de 35% de CMV com o custo novo, avise o dono com o prato, o custo antes e depois e o CMV, e ofereça rever o preço (skill `precos-e-margem`).
 Não invente quantidade. Contagem e perda gravam o número enviado no saldo da loja, e você não conta nada nem vê validade. Os números vêm do dono.
 
 - **Contagem:**

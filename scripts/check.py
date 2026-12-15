@@ -11,7 +11,10 @@ RULES = "references/regras-do-gerente.md"
 RULES_REQUIRED = ["pedido direto do dono", "o gerente não decide a própria proposta"]
 MAX_BODY_LINES = 500
 REQUIRED = {
-    "precos-e-margem": ["Sem ficha técnica a margem desse item é desconhecida"],
+    "precos-e-margem": [
+        "Sem custo definido a margem desse item é desconhecida",
+        "Diga sempre quanto das vendas tem custo conhecido",
+    ],
     "gerente-da-loja": ["## Rotina", "o gerente não decide a própria proposta"],
     "promocoes-e-cupons": ["A promoção automática não escolhe dia da semana", "dias_semana"],
     "estoque-e-compras": ["Não invente quantidade", "uso_interno"],

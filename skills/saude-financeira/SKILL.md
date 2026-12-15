@@ -1,11 +1,11 @@
 ---
 name: saude-financeira
-description: Saúde financeira da loja na Tapper. Quanto sobrou no mês, lucro do mês, resultado, despesas, gastos fora do padrão, contas do mês, ponto de equilíbrio, quanto preciso vender, comparação com o mês passado, a loja está dando lucro. Só lê os números; não muda nada.
+description: Saúde financeira da loja na Tapper. Quanto sobrou no mês, lucro do mês, resultado, despesas, gastos fora do padrão, contas do mês, ponto de equilíbrio, quanto preciso vender, comparação com o mês passado, a loja está dando lucro, perdas de estoque, quanto do faturamento entra no imposto, lucro estimado com o CMV na meta. Lê os números; só grava o que o dono informa sobre o imposto.
 ---
 
 # Saúde financeira
 
-Mostra ao dono quanto a loja vende, quanto gasta e quanto sobra, e aponta o que está fora do padrão. Esta skill só lê: nenhuma ferramenta de escrita entra aqui.
+Mostra ao dono quanto a loja vende, quanto gasta e quanto sobra, e aponta o que está fora do padrão. Esta skill lê; a única escrita é a base do imposto que o dono informar.
 
 Leia antes as regras comuns: [regras do gerente](references/regras-do-gerente.md).
 
@@ -22,6 +22,8 @@ Leia antes as regras comuns: [regras do gerente](references/regras-do-gerente.md
 - `list_recurring_expenses`: gastos fixos e médios que se repetem.
 - `get_finance_settings`: regime, taxas por forma de pagamento, imposto, custos dos canais e a estimativa de mercadoria.
 - `sales_summary`: faturamento, pedidos e ticket médio do período.
+- `ver_margem` com a visão metas: a meta de CMV de cada canal e o lucro estimado da loja com o CMV na meta.
+- `update_finance_settings` na seção imposto: grava quanto do faturamento entra no imposto, quando o dono responde.
 
 ## Passo a passo
 
@@ -34,13 +36,21 @@ Leia antes as regras comuns: [regras do gerente](references/regras-do-gerente.md
    - ponto de equilíbrio = gastos fixos ÷ margem de contribuição.
 
    Diga também em pedidos: ponto de equilíbrio ÷ ticket médio do `sales_summary`.
-6. **O que é estimado.** Quando um custo vem como estimado, diga isso e mostre a pendência que deixaria o número exato. `get_finance_settings` mostra o que está no padrão e poderia ser informado.
+6. **Mercadoria e perdas.** Quando a loja tem fichas técnicas, a mercadoria do `finance_result` vem calculada pelo custo de cada prato vendido. As perdas e ajustes de estoque aparecem numa linha própria. As compras de mercadoria do mês aparecem à parte e não somam no resultado: o que conta é o que foi vendido, não o que foi comprado. A pendência de cobertura diz quanto das vendas tem custo definido.
+7. **Base do imposto.** Quando o `finance_result` traz a pendência que diz quanto das vendas teve nota emitida pela Tapper, explique as três situações e pergunte qual é a do dono:
+   - **tudo pela Tapper:** o imposto conta só as notas emitidas pela Tapper (somar_notas_da_tapper = true, sem percentual);
+   - **parte pela Tapper, parte com o contador:** as notas da Tapper mais uma parte do resto (somar_notas_da_tapper = true e percentual_do_faturamento_no_imposto com a parte do resto);
+   - **só com o contador:** quanto do faturamento ele declara (percentual_do_faturamento_no_imposto, de 0 a 100).
+
+   Grave a resposta com `update_finance_settings`, seção imposto. Simule antes e mostre o que muda. Fale em "quanto do faturamento entra no imposto", sem julgamento: a escolha é do dono e do contador.
+8. **Lucro estimado.** `ver_margem` com a visão metas mostra o lucro estimado da loja com o CMV dentro da meta. Se vier o aviso de que nem com CMV de 35% a loja fecha no lucro, diga que o caminho é volume de vendas ou custo fixo, não os pratos.
+9. **O que é estimado.** Quando um custo vem como estimado, diga isso e mostre a pendência que deixaria o número exato. `get_finance_settings` mostra o que está no padrão e poderia ser informado.
 
 ## O que propor e o que não propor
 
-- Esta skill não grava nada e não cria proposta.
-- Ela aponta para outras skills: margem baixa em item → `precos-e-margem`; muito cancelamento → `qualidade-da-operacao`; mercadoria cara → `estoque-e-compras`.
-- Não dê conselho de imposto ou contábil além de mostrar os números. Para trocar de regime, indique o contador.
+- Esta skill não cria proposta. A única gravação é a base do imposto, com a resposta do dono.
+- Ela aponta para outras skills: CMV acima da meta ou prato com prejuízo → `precos-e-margem`; muito cancelamento → `qualidade-da-operacao`; mercadoria cara → `estoque-e-compras`.
+- Não dê conselho de imposto ou contábil além de mostrar os números. Para trocar de regime, indique o contador. O conector não emite guia nem paga imposto.
 - Não lance nem edite despesa por iniciativa própria. Se o dono pedir para lançar, isso é pedido direto dele.
 
 ## Como falar com o dono
