@@ -51,7 +51,7 @@ Montar o estoque é trabalho junto com o dono: cada gravação aqui é pedido de
 ## Compra, contagem e perda
 
 - **Compra** (`lancar_compra`): é pedido do dono, quando a mercadoria chega. Simule e grave depois que ele concordar. Não existe proposta de compra.
-- **Depois da compra:** chame `ver_margem` com a visão custo_subindo. Se algum prato passou de 35% de CMV com o custo novo, avise o dono com o prato, o custo antes e depois e o CMV, e ofereça rever o preço (skill `precos-e-margem`).
+- **Depois da compra:** chame `ver_margem` com a visão custo_subindo. Se algum prato passou do topo da meta de CMV de algum canal com o custo novo (35% no balcão; no marketplace e na revenda a meta é outra), avise o dono com o prato, o canal, o custo antes e depois, e ofereça rever o preço (skill `precos-e-margem`).
 Não invente quantidade. Contagem e perda gravam o número enviado no saldo da loja, e você não conta nada nem vê validade. Os números vêm do dono.
 
 - **Contagem:**

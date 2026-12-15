@@ -20,6 +20,7 @@ REQUIRED = {
     "estoque-e-compras": ["Não invente quantidade", "uso_interno"],
     "clientes-e-retorno": ["inativo_dias", "limite_por_cliente", "orcamento_centavos"],
     "qualidade-da-operacao": ["não mostra o tempo de entrega por hora"],
+    "saude-financeira": ["Grave sempre os dois campos"],
 }
 
 

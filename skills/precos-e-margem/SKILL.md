@@ -18,8 +18,9 @@ Leia antes as regras comuns: [regras do gerente](references/regras-do-gerente.md
 
 ## Ferramentas
 
-- `ver_margem`: lucro de cada prato por canal. Visões: pratos (padrão), resumo, metas e custo_subindo. Ordena por lucro, prejuizo, vendas ou cmv.
+- `ver_margem`: lucro de cada prato por canal. Visões: pratos (padrão), resumo, metas e custo_subindo. Ordena por lucro, prejuizo, vendas ou cmv. Cada prato vem com o id, que serve para simular e propor.
 - `simular_preco`: o efeito de um preço ou custo novo em cada canal. Não grava nada.
+- `get_product`: preços por loja e o id de cada tamanho.
 - `ficha_tecnica`: lê ou ajusta a ficha de um item, para mostrar de onde vem o custo.
 - `items_bought_together`: o que os clientes levam junto.
 - `historico_gerente`: mudanças de preço anteriores e o lucro antes e depois.
@@ -43,9 +44,9 @@ CMV é o custo da mercadoria vendida: quanto do preço vai embora em ingrediente
 2. **Cobertura.** Diga sempre quanto das vendas tem custo conhecido. A resposta de `ver_margem` traz esse número e um aviso quando ele é baixo. Sem custo definido a margem desse item é desconhecida. Sugira montar a ficha dos pratos que mais vendem com a skill `estoque-e-compras`.
 3. **Regras.** `ver_gerente`: o nível da área de preços e o limite por mudança (padrão sugerido: 8%).
 4. **Histórico.** `historico_gerente`: se o preço do prato mudou nos últimos 14 dias, espere o impacto antes de mexer de novo. Se um aumento anterior derrubou o lucro, diga isso e não repita.
-5. **Simular.** Para cada candidato, `simular_preco` com o preço novo. Arredonde para terminar em ,90 (R$ 29,90, não R$ 29,73) e respeite o limite de mudança do gerente. Para um ajuste maior que o limite, proponha em passos, em semanas diferentes.
-6. **Propor.** `propor_mudanca` com `acao: "preco"` e `dados: {id, preco_centavos}` para o preço da loja. Para item com tamanhos, use o id do tamanho. No motivo, ponha o custo, o CMV e as vendas; no efeito esperado, o lucro a mais por mês, em reais, tirado da simulação.
-7. **Marketplace.** Se `simular_preco` disser que no iFood o preço acompanha o da loja, o preço da loja já resolve. Se não, recomende ao dono o preço no portal do marketplace, com o número da simulação: a Tapper não muda esse preço.
+5. **Simular.** Para cada candidato, `simular_preco` com o id que veio de `ver_margem` e o preço novo da loja, sem canal: o preço simulado é o da loja, e o resultado mostra cada canal. Arredonde para terminar em ,90 (R$ 29,90, não R$ 29,73) e respeite o limite de mudança do gerente. Para um ajuste maior que o limite, proponha em passos, em semanas diferentes.
+6. **Propor.** `propor_mudanca` com `acao: "preco"` e `dados: {id, preco_centavos}`, com o mesmo id e o mesmo preço que foram simulados. Para item com tamanhos, use o id do tamanho (vem de `ver_margem` ou de `get_product`). No motivo, ponha o custo, o CMV e as vendas; no efeito esperado, o lucro a mais por mês, em reais, tirado da simulação.
+7. **Marketplace.** Se `simular_preco` disser que no iFood o preço acompanha o da loja, o preço da loja já resolve. Se não, simule de novo com o canal do marketplace e o preço que iria no portal, e recomende ao dono esse preço, com o número da simulação: a Tapper não muda esse preço.
 8. **Sem custo, sem proposta.** Nunca proponha preço para prato com origem "sem custo", nem para prato com ficha incompleta. Peça a ficha primeiro.
 9. **Vende pouco.** Prato que vende pouco e lucra bem: sugira destaque ou upsell (`set_featured_products`, `create_upsell`). Prato que vende pouco e lucra pouco: sugira tirar do cardápio, perguntando antes ao dono.
 10. **Reais antes de %.** Prato a prato, o lucro em reais pesa mais que o CMV. Um prato com CMV de 42% que deixa R$ 30 vale mais que um com 25% que deixa R$ 6. O CMV % é a régua da loja inteira; o lucro em reais decide prato a prato.

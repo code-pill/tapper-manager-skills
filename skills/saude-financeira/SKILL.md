@@ -37,10 +37,10 @@ Leia antes as regras comuns: [regras do gerente](references/regras-do-gerente.md
 
    Diga também em pedidos: ponto de equilíbrio ÷ ticket médio do `sales_summary`.
 6. **Mercadoria e perdas.** Quando a loja tem fichas técnicas, a mercadoria do `finance_result` vem calculada pelo custo de cada prato vendido. As perdas e ajustes de estoque aparecem numa linha própria. As compras de mercadoria do mês aparecem à parte e não somam no resultado: o que conta é o que foi vendido, não o que foi comprado. A pendência de cobertura diz quanto das vendas tem custo definido.
-7. **Base do imposto.** Quando o `finance_result` traz a pendência que diz quanto das vendas teve nota emitida pela Tapper, explique as três situações e pergunte qual é a do dono:
-   - **tudo pela Tapper:** o imposto conta só as notas emitidas pela Tapper (somar_notas_da_tapper = true, sem percentual);
+7. **Base do imposto.** Quando o `finance_result` traz a pendência que diz quanto das vendas teve nota emitida pela Tapper, explique as três situações e pergunte qual é a do dono. Grave sempre os dois campos, para não sobrar valor antigo:
+   - **tudo pela Tapper:** o imposto conta só as notas emitidas pela Tapper (somar_notas_da_tapper = true e percentual_do_faturamento_no_imposto = 0);
    - **parte pela Tapper, parte com o contador:** as notas da Tapper mais uma parte do resto (somar_notas_da_tapper = true e percentual_do_faturamento_no_imposto com a parte do resto);
-   - **só com o contador:** quanto do faturamento ele declara (percentual_do_faturamento_no_imposto, de 0 a 100).
+   - **só com o contador:** quanto do faturamento ele declara (somar_notas_da_tapper = false e percentual_do_faturamento_no_imposto, de 0 a 100).
 
    Grave a resposta com `update_finance_settings`, seção imposto. Simule antes e mostre o que muda. Fale em "quanto do faturamento entra no imposto", sem julgamento: a escolha é do dono e do contador.
 8. **Lucro estimado.** `ver_margem` com a visão metas mostra o lucro estimado da loja com o CMV dentro da meta. Se vier o aviso de que nem com CMV de 35% a loja fecha no lucro, diga que o caminho é volume de vendas ou custo fixo, não os pratos.
