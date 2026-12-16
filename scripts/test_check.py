@@ -109,6 +109,18 @@ class CheckTest(unittest.TestCase):
         errors = self.errors()
         self.assertTrue(any("## Rotina" in e for e in errors), errors)
 
+    def test_rejects_promotion_skill_without_combo_rules(self):
+        self.write("promocoes-e-cupons", skill("promocoes-e-cupons", "Promoções da loja.", "Leia `ver_gerente`."))
+        errors = self.errors()
+        self.assertTrue(any("Combo bom dá mais lucro por pedido" in e for e in errors), errors)
+        self.assertTrue(any("Nunca suba o preço da bebida" in e for e in errors), errors)
+
+    def test_rejects_finance_skill_without_tax_fix_rules(self):
+        self.write("saude-financeira", skill("saude-financeira", "Finanças da loja.", "Leia `ver_gerente`."))
+        errors = self.errors()
+        self.assertTrue(any("O ajuste fiscal sempre espera a aprovação do dono" in e for e in errors), errors)
+        self.assertTrue(any("senha do certificado e CSC" in e for e in errors), errors)
+
     def test_rejects_block_scalar_description(self):
         text = "---\nname: precos\ndescription: >\n  Sempre que o dono pedir, você deve usar.\n---\n\nLeia `ver_gerente`.\n"
         self.write("precos", text)

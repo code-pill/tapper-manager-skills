@@ -63,6 +63,8 @@ O gerente rende mais com uma revisão por semana. Ajude o dono a agendar:
 
 Se a plataforma não deixa a tarefa agendada usar o app da Tapper, combine um lembrete e faça a revisão quando o dono pedir.
 
+Em cada revisão, olhe primeiro as medições prontas dos combos do gerente em `historico_gerente`: combo que não aumentou o lucro por pedido, ou que vendeu menos de 1 a cada 50 pedidos, vira proposta de pausa (skill `promocoes-e-cupons`). Uma vez por mês, na primeira revisão do mês, leia `ver_fiscal` e siga a skill `saude-financeira`.
+
 **Rodando sozinho, sem o dono na conversa:**
 
 - não faça perguntas abertas que travem a rotina; decida com as regras e os números;

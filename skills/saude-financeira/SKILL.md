@@ -1,11 +1,11 @@
 ---
 name: saude-financeira
-description: Saúde financeira da loja na Tapper. Quanto sobrou no mês, lucro do mês, resultado, despesas, gastos fora do padrão, contas do mês, ponto de equilíbrio, quanto preciso vender, comparação com o mês passado, a loja está dando lucro, perdas de estoque, quanto do faturamento entra no imposto, lucro estimado com o CMV na meta. Lê os números; só grava o que o dono informa sobre o imposto.
+description: Saúde financeira da loja na Tapper. Quanto sobrou no mês, lucro do mês, resultado, despesas, gastos fora do padrão, contas do mês, ponto de equilíbrio, quanto preciso vender, comparação com o mês passado, a loja está dando lucro, perdas de estoque, quanto do faturamento entra no imposto, lucro estimado com o CMV na meta, cadastro fiscal, imposto pago a mais, tributação de bebida, o que falta para emitir NFC-e. Lê os números, grava a base do imposto que o dono informa e propõe o ajuste do cadastro fiscal.
 ---
 
 # Saúde financeira
 
-Mostra ao dono quanto a loja vende, quanto gasta e quanto sobra, e aponta o que está fora do padrão. Esta skill lê; a única escrita é a base do imposto que o dono informar.
+Mostra ao dono quanto a loja vende, quanto gasta e quanto sobra, e aponta o que está fora do padrão. Esta skill lê; as escritas são a base do imposto que o dono informar e a proposta de ajuste do cadastro fiscal.
 
 Leia antes as regras comuns: [regras do gerente](references/regras-do-gerente.md).
 
@@ -13,6 +13,7 @@ Leia antes as regras comuns: [regras do gerente](references/regras-do-gerente.md
 
 - "Quanto sobrou este mês?", "a loja está dando lucro?", "por que o lucro caiu?".
 - "Quais despesas subiram?", "quanto preciso vender para pagar as contas?".
+- "Estou pagando imposto demais?", "a Coca está cadastrada certo?", "o que falta para emitir nota?".
 - Na revisão semanal do `gerente-da-loja`, como parte dos números.
 
 ## Ferramentas
@@ -24,6 +25,8 @@ Leia antes as regras comuns: [regras do gerente](references/regras-do-gerente.md
 - `sales_summary`: faturamento, pedidos e ticket médio do período.
 - `ver_margem` com a visão metas: a meta de CMV de cada canal e o lucro estimado da loja com o CMV na meta.
 - `update_finance_settings` na seção imposto: grava quanto do faturamento entra no imposto, quando o dono responde.
+- `ver_fiscal`: itens sem perfil fiscal, itens com a tributação suspeita, imposto pago a mais nos últimos 12 meses, o que falta para a NFC-e e o texto para o contador.
+- `propor_mudanca` com `acao: "ajuste_fiscal"`: a correção do cadastro fiscal, para o dono aprovar.
 
 ## Passo a passo
 
@@ -46,9 +49,41 @@ Leia antes as regras comuns: [regras do gerente](references/regras-do-gerente.md
 8. **Lucro estimado.** `ver_margem` com a visão metas mostra o lucro estimado da loja com o CMV dentro da meta. Se vier o aviso de que nem com CMV de 35% a loja fecha no lucro, diga que o caminho é volume de vendas ou custo fixo, não os pratos.
 9. **O que é estimado.** Quando um custo vem como estimado, diga isso e mostre a pendência que deixaria o número exato. `get_finance_settings` mostra o que está no padrão e poderia ser informado.
 
+## Cadastro fiscal e imposto pago a mais
+
+Uma vez por mês, ou quando o dono falar de imposto, nota ou bebida, leia `ver_fiscal`. Ele traz:
+
+- os itens sem perfil fiscal: quantos e os que mais vendem;
+- os itens com a tributação suspeita: a de hoje, a sugerida e quanto foi pago a mais;
+- o total pago a mais, o que falta para emitir NFC-e e o texto para o contador.
+
+O valor pago a mais é uma estimativa para o contador conferir. Recuperar o que já foi pago é com o contador (PGDAS-D, até 60 meses): mostre o texto para o contador e diga isso ao dono. Item marcado para conferir com o contador fica fora do total; não proponha a troca dele sem o contador.
+
+**Ordem de correção:**
+
+1. os itens sem perfil que mais vendem;
+2. as bebidas suspeitas (refrigerante, cerveja, água e outras com substituição tributária ou PIS/COFINS monofásico cadastradas como tributação normal);
+3. o resto.
+
+Até 50 mudanças por proposta; divida o resto em outras propostas.
+
+**Proposta.** `propor_mudanca` com `acao: "ajuste_fiscal"` e `dados: {mudancas}`. Cada mudança tem um type:
+
+- link: liga um item, uma categoria ou o padrão da loja a um perfil que já existe ou a um modelo da Tapper;
+- edit: corrige campos de um perfil; ele muda todos os itens e lojas que usam o perfil, e a resposta mostra quantos. Prefira link quando só alguns itens estão errados;
+- setup: o assistente fiscal inteiro, sozinho na proposta.
+
+O ajuste fiscal sempre espera a aprovação do dono, em toda proposta, mesmo com a área em aplicar sozinho.
+
+Certificado, senha do certificado e CSC ficam com o dono no painel, em Configurações > Lojas > Fiscal. Não peça nem escreva esses dados na conversa.
+
+**Virada de 2027:** a partir de 01/01/2027 a bebida monofásica perde o desconto de PIS/COFINS e o ICMS-ST continua. A estimativa já separa as vendas de antes e de depois dessa data.
+
+Loja fora do Simples Nacional: os modelos da Tapper não cobrem; indique o contador.
+
 ## O que propor e o que não propor
 
-- Esta skill não cria proposta. A única gravação é a base do imposto, com a resposta do dono.
+- A única proposta desta skill é o ajuste fiscal. A outra gravação é a base do imposto, com a resposta do dono.
 - Ela aponta para outras skills: CMV acima da meta ou prato com prejuízo → `precos-e-margem`; muito cancelamento → `qualidade-da-operacao`; mercadoria cara → `estoque-e-compras`.
 - Não dê conselho de imposto ou contábil além de mostrar os números. Para trocar de regime, indique o contador. O conector não emite guia nem paga imposto.
 - Não lance nem edite despesa por iniciativa própria. Se o dono pedir para lançar, isso é pedido direto dele.

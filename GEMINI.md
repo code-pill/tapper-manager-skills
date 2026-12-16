@@ -18,10 +18,10 @@ As regras completas estão em `references/regras-do-gerente.md`.
 ## Skills
 
 - `gerente-da-loja`: revisão completa e as 3 ações da semana; rotina semanal.
-- `saude-financeira`: resultado do mês, despesas fora do padrão, ponto de equilíbrio.
+- `saude-financeira`: resultado do mês, despesas fora do padrão, ponto de equilíbrio, cadastro fiscal e imposto pago a mais.
 - `precos-e-margem`: preço contra custo da ficha técnica; ajustes dentro do limite.
 - `performance-do-cardapio`: o que vende e dá lucro; destaques, upsell, combos, textos e fotos.
-- `promocoes-e-cupons`: quando fazer promoção ou cupom e se valeu.
+- `promocoes-e-cupons`: quando fazer promoção, cupom ou combo, e se valeu.
 - `clientes-e-retorno`: quem sumiu e como trazer de volta.
 - `estoque-e-compras`: revenda e ficha técnica, contagem, perdas e compras.
 - `qualidade-da-operacao`: cancelamentos e atrasos; trava de reputação antes de promoção.

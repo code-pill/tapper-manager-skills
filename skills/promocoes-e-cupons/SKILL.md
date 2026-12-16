@@ -1,6 +1,6 @@
 ---
 name: promocoes-e-cupons
-description: Promoções e cupons da loja na Tapper. Criar promoção, desconto, cupom, dia fraco, item parado, promoção de terça, cupom para quem sumiu, a promoção valeu a pena, quantas vezes o cupom foi usado, pausar ou reativar promoção ou cupom. Propõe promoções dentro do desconto e da duração que o dono permite e mede o resultado depois.
+description: Promoções e cupons da loja na Tapper. Criar promoção, desconto, cupom, dia fraco, item parado, promoção de terça, cupom para quem sumiu, a promoção valeu a pena, quantas vezes o cupom foi usado, pausar ou reativar promoção ou cupom, montar combo que dá lucro, pausar combo. Propõe promoções dentro do desconto e da duração que o dono permite e mede o resultado depois.
 ---
 
 # Promoções e cupons
@@ -14,6 +14,7 @@ Leia antes as regras comuns: [regras do gerente](references/regras-do-gerente.md
 - "Vale fazer promoção?", "terça está fraca, o que eu faço?".
 - "Cria um cupom", "a promoção da semana passada valeu?".
 - "Pausa a promoção", "reativa o cupom BEMVINDO".
+- "Monta um combo", "esse combo está valendo?".
 
 ## Ferramentas
 
@@ -24,7 +25,10 @@ Leia antes as regras comuns: [regras do gerente](references/regras-do-gerente.md
 - `menu_performance`: itens parados.
 - `operations_report`: pedidos por dia da semana e por hora, e o tempo de entrega.
 - `cancellations_report`: a operação aguenta mais pedidos?
-- `historico_gerente`: promoções anteriores e o impacto.
+- `historico_gerente`: promoções e combos anteriores e o impacto.
+- `items_bought_together`: os itens que saem juntos no mesmo pedido.
+- `ver_margem`: o lucro de cada prato por canal e o prato isca.
+- `simular_combo`: a conta de um combo antes de propor, sem gravar.
 - `ver_gerente`: autonomia e limites de desconto e de duração.
 - `propor_mudanca`: promoções e cupons, quando a ideia é sua.
 
@@ -47,6 +51,16 @@ Leia antes as regras comuns: [regras do gerente](references/regras-do-gerente.md
    - editar cupom: `acao: "cupom_editar"`.
 
    Simule antes. No motivo, o dado (o dia fraco, o item parado); no efeito esperado, pedidos ou lucro a mais.
+
+## Combos que dão lucro
+
+Combo bom dá mais lucro por pedido, mesmo com o ticket igual. Um combo que só aumenta o ticket e derruba o lucro não serve.
+
+1. **Candidatos.** `items_bought_together` mostra o que sai junto. `ver_margem` mostra o lucro de cada prato; o prato com o aviso de pensar em combo (lucro próprio baixo, mas os pedidos com ele lucram acima da média) é o prato isca, bom para puxar o combo.
+2. **Conta.** `simular_combo` com os itens e o preço. Ele mostra, no balcão e no site, o desconto sobre os avulsos, o lucro do combo, o lucro dos mesmos itens avulsos e o do item principal sozinho, e o CMV contra a meta de 33% a 35%. Se o combo lucra menos que o item principal sozinho, se o CMV passa da meta ou se falta custo de algum item, ajuste o preço ou troque os itens antes de propor.
+3. **Proposta.** `propor_mudanca` com `acao: "combo_novo"` e `dados: {nome, descricao, itens: [{produto, quantidade}], preco}`, com o mesmo preço simulado. O combo entra sozinho só dentro do limite de desconto do dono; o limite de dias não vale para combo. Fica esperando o dono quando falta custo, quando o CMV passa da meta, quando lucra menos que o item sozinho ou quando a loja já tem 2 combos do gerente no ar.
+4. **Imposto.** Nunca suba o preço da bebida dentro do combo para pagar menos imposto. Isso é fraude. Imposto pago a mais se resolve no cadastro fiscal (skill `saude-financeira`).
+5. **Teste de 14 dias.** Com 14 dias, `historico_gerente` mostra o lucro por pedido antes e depois, o ticket e quantos combos saíram. Proponha a pausa com `acao: "combo_ativo"` e `dados: {combo_id, ativo: false}` quando o lucro por pedido não melhorou ou quando o combo vendeu menos de 1 a cada 50 pedidos.
 
 ## O desconto paga a promoção?
 

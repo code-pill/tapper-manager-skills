@@ -15,12 +15,32 @@ REQUIRED = {
         "Sem custo definido a margem desse item é desconhecida",
         "Diga sempre quanto das vendas tem custo conhecido",
     ],
-    "gerente-da-loja": ["## Rotina", "o gerente não decide a própria proposta"],
-    "promocoes-e-cupons": ["A promoção automática não escolhe dia da semana", "dias_semana"],
+    "gerente-da-loja": [
+        "## Rotina",
+        "o gerente não decide a própria proposta",
+        "medições prontas dos combos do gerente",
+        "Uma vez por mês",
+    ],
+    "promocoes-e-cupons": [
+        "A promoção automática não escolhe dia da semana",
+        "dias_semana",
+        "## Combos que dão lucro",
+        "Combo bom dá mais lucro por pedido, mesmo com o ticket igual",
+        "Nunca suba o preço da bebida dentro do combo para pagar menos imposto",
+        "meta de 33% a 35%",
+        "menos de 1 a cada 50 pedidos",
+    ],
     "estoque-e-compras": ["Não invente quantidade", "uso_interno"],
     "clientes-e-retorno": ["inativo_dias", "limite_por_cliente", "orcamento_centavos"],
     "qualidade-da-operacao": ["não mostra o tempo de entrega por hora"],
-    "saude-financeira": ["Grave sempre os dois campos"],
+    "saude-financeira": [
+        "Grave sempre os dois campos",
+        "## Cadastro fiscal e imposto pago a mais",
+        "O ajuste fiscal sempre espera a aprovação do dono",
+        "O valor pago a mais é uma estimativa para o contador conferir",
+        "Certificado, senha do certificado e CSC ficam com o dono no painel",
+        "a partir de 01/01/2027 a bebida monofásica perde o desconto de PIS/COFINS e o ICMS-ST continua",
+    ],
 }
 
 
