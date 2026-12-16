@@ -31,7 +31,12 @@ REQUIRED = {
         "menos de 1 a cada 50 pedidos",
     ],
     "estoque-e-compras": ["Não invente quantidade", "uso_interno"],
-    "clientes-e-retorno": ["inativo_dias", "limite_por_cliente", "orcamento_centavos"],
+    "clientes-e-retorno": [
+        "inativo_dias",
+        "limite_por_cliente",
+        "orcamento_centavos",
+        "passe no `propor_cupom` também inativo_dias: 30",
+    ],
     "qualidade-da-operacao": ["não mostra o tempo de entrega por hora"],
     "saude-financeira": [
         "Grave sempre os dois campos",
