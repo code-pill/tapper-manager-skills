@@ -69,11 +69,11 @@ Até 50 mudanças por proposta; divida o resto em outras propostas.
 
 **Proposta.** `propor_mudanca` com `acao: "ajuste_fiscal"` e `dados: {mudancas}`. Cada mudança tem um type:
 
-- link: liga um item, uma categoria ou o padrão da loja a um perfil que já existe ou a um modelo da Tapper;
+- link: liga um item, uma categoria ou o padrão da loja a um perfil que já existe ou a um modelo da Tapper. Para um item que `ver_fiscal` listou, use a mudanca_sugerida que vem no item: ela já traz o id do produto e o modelo. Item sem mudanca_sugerida não tem modelo da Tapper; mande o dono configurar no painel;
 - edit: corrige campos de um perfil; ele muda todos os itens e lojas que usam o perfil, e a resposta mostra quantos. Prefira link quando só alguns itens estão errados;
 - setup: o assistente fiscal inteiro, sozinho na proposta.
 
-O ajuste fiscal sempre espera a aprovação do dono, em toda proposta, mesmo com a área em aplicar sozinho.
+O ajuste fiscal sempre espera a aprovação do dono, em toda proposta, mesmo com a área em aplicar sozinho. Diga ao dono: Vale para as próximas notas. Notas já emitidas não mudam.
 
 Certificado, senha do certificado e CSC ficam com o dono no painel, em Configurações > Lojas > Fiscal. Não peça nem escreva esses dados na conversa.
 

@@ -40,6 +40,8 @@ REQUIRED = {
         "O valor pago a mais é uma estimativa para o contador conferir",
         "Certificado, senha do certificado e CSC ficam com o dono no painel",
         "a partir de 01/01/2027 a bebida monofásica perde o desconto de PIS/COFINS e o ICMS-ST continua",
+        "Vale para as próximas notas. Notas já emitidas não mudam.",
+        "use a mudanca_sugerida que vem no item",
     ],
 }
 
