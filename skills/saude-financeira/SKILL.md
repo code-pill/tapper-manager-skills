@@ -26,7 +26,7 @@ Leia antes as regras comuns: [regras do gerente](references/regras-do-gerente.md
 - `ver_margem` com a visão metas: a meta de CMV de cada canal e o lucro estimado da loja com o CMV na meta.
 - `update_finance_settings` na seção imposto: grava quanto do faturamento entra no imposto, quando o dono responde.
 - `ver_fiscal`: itens sem perfil fiscal, itens com a tributação suspeita, imposto pago a mais nos últimos 12 meses, o que falta para a NFC-e e o texto para o contador.
-- `propor_mudanca` com `acao: "ajuste_fiscal"`: a correção do cadastro fiscal, para o dono aprovar.
+- `propor_ajuste_fiscal`: a correção do cadastro fiscal, para o dono aprovar.
 
 ## Passo a passo
 
@@ -67,7 +67,7 @@ O valor pago a mais é uma estimativa para o contador conferir. Recuperar o que 
 
 Até 50 mudanças por proposta; divida o resto em outras propostas.
 
-**Proposta.** `propor_mudanca` com `acao: "ajuste_fiscal"` e `dados: {mudancas}`. Cada mudança tem um type:
+**Proposta.** `propor_ajuste_fiscal` com {mudancas}. Cada mudança tem um type:
 
 - link: liga um item, uma categoria ou o padrão da loja a um perfil que já existe ou a um modelo da Tapper. Para um item que `ver_fiscal` listou, use a mudanca_sugerida que vem no item: ela já traz o id do produto e o modelo. Item sem mudanca_sugerida não tem modelo da Tapper; mande o dono configurar no painel;
 - edit: corrige campos de um perfil; ele muda todos os itens e lojas que usam o perfil, e a resposta mostra quantos. Prefira link quando só alguns itens estão errados;

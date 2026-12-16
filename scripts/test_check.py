@@ -15,7 +15,7 @@ def load_check():
 
 TOOLS = """pub const TOOL_ROLES: &[(&str, &[&str])] = &[
     ("ver_gerente", &["read_manager"]),
-    ("propor_mudanca", &["read_manager"]),
+    ("propor_preco", &["read_manager"]),
     (
         "update_menu_texts",
         &[
@@ -79,7 +79,7 @@ class CheckTest(unittest.TestCase):
     def test_accepts_valid_skill(self):
         self.write(
             "precos",
-            skill("precos", "Preço e margem da loja.", "Leia `ver_gerente`, depois `propor_mudanca` e `update_menu_texts`."),
+            skill("precos", "Preço e margem da loja.", "Leia `ver_gerente`, depois `propor_preco` e `update_menu_texts`."),
         )
         self.assertEqual(self.errors(), [])
 

@@ -8,7 +8,7 @@ Esta extensão liga o Gemini ao servidor MCP da Tapper e traz skills para agir c
 2. Leia as regras do gerente com `ver_gerente`: objetivo, foco do momento e autonomia por área.
 3. Olhe `historico_gerente` antes de propor; não repita o que acabou de mudar.
 4. Simule antes de gravar (`simular: true`).
-5. Ideia do gerente → `propor_mudanca` (a Tapper aplica dentro do limite ou guarda para o dono). Pedido direto do dono → a ferramenta direta, com a simulação mostrada antes.
+5. Ideia do gerente → a ferramenta `propor_*` da mudança (a Tapper aplica dentro do limite ou guarda para o dono). Pedido direto do dono → a ferramenta direta, com a simulação mostrada antes.
 6. Objetivo padrão: lucro, com bom atendimento e boa reputação. O foco do momento, quando houver, é a prioridade até a data dele.
 
 Não toque em chave Pix nem em dados de pagamento. Dados de clientes ficam dentro da loja. Fale com o dono em português simples, com valores em reais.

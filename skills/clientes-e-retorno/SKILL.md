@@ -21,14 +21,14 @@ Leia antes as regras comuns: [regras do gerente](references/regras-do-gerente.md
 - `inactive_customers`: quem fez pelo menos 2 pedidos no último ano e nenhum nos últimos 30 dias, com o faturamento do ano e o produto que mais pedia. Não mostra telefone, e-mail, CPF nem endereço.
 - `search_customers`: acha um cliente pelo nome ou telefone; o telefone não aparece.
 - `list_coupons` e `coupon_report`: cupons que já existem e como foram.
-- `propor_mudanca`: o cupom de volta, quando a ideia é sua.
+- `propor_cupom`: o cupom de volta, quando a ideia é sua.
 
 ## Passo a passo
 
 1. **Panorama.** `customers_overview` dos últimos 30 dias e do período anterior: a retenção subiu ou caiu?
 2. **Quem sumiu.** `inactive_customers`. Some o faturamento que esses clientes trouxeram no último ano: é o tamanho do problema em reais.
 3. **O que eles pediam.** O produto que mais pediam mostra o que oferecer. Agrupe: "23 clientes que pediam pizza grande sumiram."
-4. **Cupom de volta.** Veja em `list_coupons` se já existe um cupom de retorno ativo. Se não, proponha um com `propor_mudanca` e `acao: "cupom_novo"`: um código fácil (VOLTA10), desconto dentro do limite do dono, validade curta. Para o cupom valer só para quem sumiu, ponha nos dados inativo_dias: 30 (só vale para quem não compra há 30 dias) e limite_por_cliente: 1. O cupom exige limite_usos ou orcamento_centavos. Simule antes.
+4. **Cupom de volta.** Veja em `list_coupons` se já existe um cupom de retorno ativo. Se não, proponha um com `propor_cupom`: um código fácil (VOLTA10), desconto dentro do limite do dono, validade curta. Para o cupom valer só para quem sumiu, ponha nos dados inativo_dias: 30 (só vale para quem não compra há 30 dias) e limite_por_cliente: 1. O cupom exige limite_usos ou orcamento_centavos. Simule antes.
 5. **Trava de reputação.** Antes de propor, leia `cancellations_report` e `operations_report` (skill `qualidade-da-operacao`).
 6. **Como chega ao cliente.** A Tapper não manda mensagem em massa por aqui. Diga ao dono como avisar: no status do WhatsApp, nas redes, ou pelo atendente da Tapper quando o cliente chamar.
 7. **Depois.** Com 14 dias, `coupon_report` mostra quantas vezes o cupom foi usado, o faturamento desses pedidos e o desconto dado.

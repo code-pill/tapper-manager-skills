@@ -23,7 +23,7 @@ Leia antes as regras comuns: [regras do gerente](references/regras-do-gerente.md
 - `lancar_compra`: entrada de compra; atualiza saldo e custo médio.
 - `lancar_contagem`: o saldo passa a ser o contado.
 - `lancar_perda`: tira do saldo o que venceu, estragou ou foi para uso interno.
-- `propor_mudanca`: contagem e perda com as quantidades que o dono informou.
+- `propor_contagem` e `propor_perda`: contagem e perda com as quantidades que o dono informou.
 - `ver_margem` com a visão custo_subindo: pratos cujo custo subiu com a compra.
 
 ## Revenda ou ficha técnica
@@ -57,10 +57,10 @@ Não invente quantidade. Contagem e perda gravam o número enviado no saldo da l
 - **Contagem:**
   - o dono diz o que contou e pede para lançar → pedido direto: `lancar_contagem`, simulando antes;
   - você acha que o saldo não bate (saldo negativo, item esgotado que ainda vende) → peça ao dono para contar esses itens. Não há proposta sem os números dele;
-  - o dono passou as quantidades contadas, mas não pediu para lançar (por exemplo, numa conversa sobre compras) → proponha com `propor_mudanca`, `acao: "contagem"` e `dados: {itens: [{item, quantidade, unidade}]}`.
+  - o dono passou as quantidades contadas, mas não pediu para lançar (por exemplo, numa conversa sobre compras) → proponha com `propor_contagem` e {itens: [{item, quantidade, unidade}]}.
 - **Perda:**
   - o dono conta que algo estragou e pede para lançar → pedido direto: `lancar_perda`, simulando antes;
-  - o dono contou a perda, mas não pediu para lançar → `propor_mudanca` com `acao: "perda"` e `dados: {motivo_perda, itens: [{item, quantidade, unidade}]}`. O motivo_perda é vencido, estragado, uso_interno ou outro; o motivo de fora é o porquê da proposta.
+  - o dono contou a perda, mas não pediu para lançar → `propor_perda` com {motivo_perda, itens: [{item, quantidade, unidade}]}. O motivo_perda é vencido, estragado, uso_interno ou outro; o motivo de fora é o porquê da proposta.
 - Se a perda deixar o saldo negativo, sugira ao dono uma contagem.
 
 ## O que propor e o que não propor

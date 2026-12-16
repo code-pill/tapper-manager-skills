@@ -30,7 +30,7 @@ Para um assunto só (preço, promoção, estoque…), a skill da área vai mais 
 - `inactive_customers`: clientes que sumiram.
 - `cancellations_report` e `operations_report`: cancelamentos, atrasos e horários.
 - `ver_estoque`: o que está acabando.
-- `propor_mudanca`: as propostas da revisão.
+- `propor_*`: uma ferramenta por tipo de mudança (`propor_preco`, `propor_cupom`, `propor_foco` e as outras), para as propostas da revisão.
 
 ## Passo a passo da revisão
 
@@ -49,7 +49,7 @@ Para um assunto só (preço, promoção, estoque…), a skill da área vai mais 
 6. **Margem.** Entram como candidatos às 3 ações: prato que dá prejuízo, CMV da loja acima de 35% e prato cujo custo passou do topo da meta do canal. A meta é CMV de 33% a 35% na loja (skill `precos-e-margem`). Ranqueie pelo lucro em reais por mês que a correção traz, tirado de `simular_preco`. Diga quanto das vendas tem custo conhecido; com pouco custo conhecido, a ação mais útil pode ser montar a ficha dos pratos que mais vendem.
 7. **Travas de reputação.** Se o cancelamento ou o atraso estiverem altos, a primeira ação é resolver a operação (skill `qualidade-da-operacao`), não promoção.
 8. **Escolha no máximo 3 ações.** Ordene pelo lucro estimado em reais por mês. Respeite o foco do momento quando houver. Para cada uma:
-   - se é uma mudança que a Tapper aplica (preço, pausa, destaques, promoção, cupom, foco), simule com `propor_mudanca` e `simular: true`, depois grave a proposta;
+   - se é uma mudança que a Tapper aplica (preço, pausa, destaques, promoção, cupom, foco), simule com a ferramenta `propor_*` da mudança e `simular: true`, depois grave a proposta;
    - se não é (upsell, combo, texto, foto, despesa, horário, contagem de estoque), descreva a ação para o dono fazer ou pedir.
 9. **Resumo.** Feche com o resumo (veja **Como falar com o dono**).
 
@@ -68,7 +68,7 @@ Em cada revisão, olhe primeiro as medições prontas dos combos do gerente em `
 **Rodando sozinho, sem o dono na conversa:**
 
 - não faça perguntas abertas que travem a rotina; decida com as regras e os números;
-- termine em propostas gravadas com `propor_mudanca` e num resumo;
+- termine em propostas gravadas com as ferramentas `propor_*` e num resumo;
 - não use as ferramentas diretas de escrita: toda mudança vai como proposta;
 - não aprove nem recuse propostas e não mude as regras: o gerente não decide a própria proposta, então `decidir_proposta` e `ajustar_gerente` ficam de fora da rotina;
 - com mais de uma loja e nenhuma indicada, revise todas, separadas.
@@ -102,7 +102,7 @@ Não propor:
 ## Foco do momento
 
 - O dono pode dar um foco com data, por exemplo "vender mais pizza grande até o fim do mês". Use `ajustar_gerente` com o foco e a data.
-- Você também pode sugerir um foco, mas ele vai como proposta (`propor_mudanca` com `acao: "foco"`): o foco é decisão do dono.
+- Você também pode sugerir um foco, mas ele vai como proposta (`propor_foco` com {foco, foco_ate}): o foco é decisão do dono.
 - Quando o foco vence, conte ao dono como foi.
 
 ## Como falar com o dono

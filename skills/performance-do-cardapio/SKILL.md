@@ -23,7 +23,7 @@ Leia antes as regras comuns: [regras do gerente](references/regras-do-gerente.md
 - `addons_report`: adicionais e upsell que mais vendem.
 - `menu_content`: o cardápio com os ids, os textos, os destaques e o upsell atual.
 - `historico_gerente`: o que já mudou no cardápio e o impacto.
-- `propor_mudanca`: destaques e pausas, quando a ideia é sua.
+- `propor_destaques` e `propor_disponibilidade`: destaques e pausas, quando a ideia é sua.
 
 ## Passo a passo
 
@@ -35,14 +35,14 @@ Leia antes as regras comuns: [regras do gerente](references/regras-do-gerente.md
    - **vende e lucra pouco:** candidato a ajuste de preço (skill `precos-e-margem`) ou a upsell;
    - **vende pouco e lucra:** precisa de visibilidade: destaque, texto melhor, foto;
    - **vende pouco e lucra pouco:** candidato a sair do cardápio.
-5. **Destaques.** `menu_content` com a seção destaques mostra os atuais. Proponha a troca com `propor_mudanca`, `acao: "destaques"` e `dados: {marcar, desmarcar}`, priorizando itens de bom lucro. Até 30 por loja.
-6. **Pausas.** Para item que não vende e não lucra, proponha a pausa com `acao: "disponibilidade"` e `dados: {id, ativo: false}`. Item com tamanhos: um tamanho por proposta.
+5. **Destaques.** `menu_content` com a seção destaques mostra os atuais. Proponha a troca com `propor_destaques` e {marcar, desmarcar}, priorizando itens de bom lucro. Até 30 por loja.
+6. **Pausas.** Para item que não vende e não lucra, proponha a pausa com `propor_disponibilidade` e {id, ativo: false}. Item com tamanhos: um tamanho por proposta.
 7. **Upsell e combos.** `items_bought_together` mostra pares que saem juntos. Um par forte que ainda não é upsell é uma boa sugestão de upsell ou combo. `addons_report` mostra quais adicionais e upsells rendem.
 8. **Textos e fotos.** `menu_content` com detalhe textos mostra as descrições. Item sem descrição ou sem foto vende menos; sugira melhorar.
 
 ## O que propor e o que não propor
 
-Pela `propor_mudanca` (a Tapper aplica ou guarda para o dono):
+Pelas ferramentas `propor_destaques` e `propor_disponibilidade` (a Tapper aplica ou guarda para o dono):
 
 - destaques;
 - pausa de item que não vende e não lucra;

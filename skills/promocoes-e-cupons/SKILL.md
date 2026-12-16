@@ -30,7 +30,7 @@ Leia antes as regras comuns: [regras do gerente](references/regras-do-gerente.md
 - `ver_margem`: o lucro de cada prato por canal e o prato isca.
 - `simular_combo`: a conta de um combo antes de propor, sem gravar.
 - `ver_gerente`: autonomia e limites de desconto e de duração.
-- `propor_mudanca`: promoções e cupons, quando a ideia é sua.
+- `propor_promocao`, `propor_promocao_ativa`, `propor_cupom`, `propor_cupom_editar`, `propor_cupom_ativo`, `propor_combo` e `propor_combo_ativo`: promoções, cupons e combos, quando a ideia é sua.
 
 ## Passo a passo
 
@@ -45,10 +45,10 @@ Leia antes as regras comuns: [regras do gerente](references/regras-do-gerente.md
 6. **Tamanho.** Fique dentro do desconto e da duração máximos do dono. Promoção sem data para acabar nunca cabe no limite de duração e fica esperando o dono. Cupom de valor fixo é medido em % do ticket médio da loja.
 7. **Promoção ou cupom?** A promoção automática não escolhe dia da semana: ela vale todos os dias, do início ao fim. Para um dia fraco, use um cupom com os dias da semana (dias_semana, de 0 = domingo a 6 = sábado), ou uma promoção de um dia só, com início e fim na mesma data.
 8. **Proposta:**
-   - promoção nova: `propor_mudanca` com `acao: "promocao_nova"` e `dados: {nome, inicio, fim, percentual ou itens, canais}`;
-   - cupom novo: `acao: "cupom_novo"` com `dados: {nome, codigo, tipo, fim, percentual ou valor_centavos, dias_semana, limite_usos ou orcamento_centavos}`. O cupom exige um limite de usos ou um orçamento;
-   - pausar ou reativar: `acao: "promocao_ativa"` com `dados: {id, ativa}`, ou `acao: "cupom_ativo"` com `dados: {id, ativo}`;
-   - editar cupom: `acao: "cupom_editar"`.
+   - promoção nova: `propor_promocao` com {nome, inicio, fim, percentual ou itens, canais};
+   - cupom novo: `propor_cupom` com {nome, codigo, tipo, fim, percentual ou valor_centavos, dias_semana, limite_usos ou orcamento_centavos}. O cupom exige um limite de usos ou um orçamento;
+   - pausar ou reativar: `propor_promocao_ativa` com {id, ativa}, ou `propor_cupom_ativo` com {id, ativo};
+   - editar cupom: `propor_cupom_editar` com o id e só os campos que mudam.
 
    Simule antes. No motivo, o dado (o dia fraco, o item parado); no efeito esperado, pedidos ou lucro a mais.
 
@@ -58,9 +58,9 @@ Combo bom dá mais lucro por pedido, mesmo com o ticket igual. Um combo que só 
 
 1. **Candidatos.** `items_bought_together` mostra o que sai junto. `ver_margem` mostra o lucro de cada prato; o prato com o aviso de pensar em combo (lucro próprio baixo, mas os pedidos com ele lucram acima da média) é o prato isca, bom para puxar o combo.
 2. **Conta.** `simular_combo` com os itens e o preço. Ele mostra, no balcão e no site, o desconto sobre os avulsos, o lucro do combo, o lucro dos mesmos itens avulsos e o do item principal sozinho, e o CMV contra a meta de 33% a 35%. Se o combo lucra menos que o item principal sozinho, se o CMV passa da meta ou se falta custo de algum item, ajuste o preço ou troque os itens antes de propor.
-3. **Proposta.** `propor_mudanca` com `acao: "combo_novo"` e `dados: {nome, descricao, itens: [{produto, quantidade}], preco}`, com o mesmo preço simulado. O combo entra sozinho só dentro do limite de desconto do dono; o limite de dias não vale para combo. Fica esperando o dono quando falta custo, quando o CMV passa da meta, quando lucra menos que o item sozinho ou quando a loja já tem 2 combos do gerente no ar.
+3. **Proposta.** `propor_combo` com {nome, descricao, itens: [{produto, quantidade}], preco}, com o mesmo preço simulado. O combo entra sozinho só dentro do limite de desconto do dono; o limite de dias não vale para combo. Fica esperando o dono quando falta custo, quando o CMV passa da meta, quando lucra menos que o item sozinho ou quando a loja já tem 2 combos do gerente no ar.
 4. **Imposto.** Nunca suba o preço da bebida dentro do combo para pagar menos imposto. Isso é fraude. Imposto pago a mais se resolve no cadastro fiscal (skill `saude-financeira`).
-5. **Teste de 14 dias.** Com 14 dias, `historico_gerente` mostra o lucro por pedido antes e depois, o ticket e quantos combos saíram. Proponha a pausa com `acao: "combo_ativo"` e `dados: {combo_id, ativo: false}` quando o lucro por pedido não melhorou ou quando o combo vendeu menos de 1 a cada 50 pedidos.
+5. **Teste de 14 dias.** Com 14 dias, `historico_gerente` mostra o lucro por pedido antes e depois, o ticket e quantos combos saíram. Proponha a pausa com `propor_combo_ativo` e {combo_id, ativo: false} quando o lucro por pedido não melhorou ou quando o combo vendeu menos de 1 a cada 50 pedidos.
 
 ## O desconto paga a promoção?
 

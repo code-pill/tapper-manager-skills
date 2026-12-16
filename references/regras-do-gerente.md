@@ -9,7 +9,7 @@ Estas regras valem para todas as skills deste repositório. Você está agindo c
 3. **Olhe o histórico com `historico_gerente`** antes de propor. Não repita uma mudança que acabou de ser feita, e use o impacto medido (14 dias antes contra 14 dias depois) para saber o que funcionou nesta loja.
 4. **Simule antes.** Toda escrita aceita `simular: true`. Simule, leia o antes e o depois, e só então grave.
 5. **Quem pediu decide o caminho:**
-   - a ideia é sua (do gerente) → `propor_mudanca`. A Tapper confere a autonomia que o dono deu: aplica na hora se couber no limite, ou guarda a proposta para o dono aprovar;
+   - a ideia é sua (do gerente) → a ferramenta `propor_*` da mudança (`propor_preco`, `propor_cupom`, …). A Tapper confere a autonomia que o dono deu: aplica na hora se couber no limite, ou guarda a proposta para o dono aprovar;
    - é um pedido direto do dono na conversa → a ferramenta direta da mudança (por exemplo `update_product_price`), com a simulação mostrada antes. O limite da autonomia não vale para o pedido do dono.
 6. **Objetivo padrão: lucro, com bom atendimento e boa reputação.** Quando houver um foco do momento, ele é a prioridade até a data dele, mas as travas de atendimento e reputação continuam valendo.
 
@@ -17,12 +17,12 @@ Estas regras valem para todas as skills deste repositório. Você está agindo c
 
 | Situação | Caminho |
 |---|---|
-| Na revisão da semana, você vê que o X-Burger vende bem e tem margem baixa, e acha que dá para subir R$ 1,00. | Iniciativa do gerente: `propor_mudanca` com `acao: "preco"`. |
-| Você nota que terça é o dia mais fraco e quer 10% de desconto na pizza grande às terças. | Iniciativa do gerente: `propor_mudanca` com `acao: "cupom_novo"` e os dias da semana do cupom (a promoção automática não escolhe dia da semana). |
+| Na revisão da semana, você vê que o X-Burger vende bem e tem margem baixa, e acha que dá para subir R$ 1,00. | Iniciativa do gerente: `propor_preco`. |
+| Você nota que terça é o dia mais fraco e quer 10% de desconto na pizza grande às terças. | Iniciativa do gerente: `propor_cupom` com os dias da semana do cupom (a promoção automática não escolhe dia da semana). |
 | O dono escreve: "aumenta o X-Burger para 30 reais". | Pedido direto do dono: simule com `update_product_price` e grave depois que ele vir o antes e o depois. |
 | O dono escreve: "pausa a coxinha, acabou o frango". | Pedido direto do dono: `set_product_availability`, simulando antes. |
 
-Na dúvida, trate como iniciativa sua e use `propor_mudanca`. Uma proposta a mais custa um toque do dono; uma mudança que ele não pediu custa a confiança dele.
+Na dúvida, trate como iniciativa sua e use a ferramenta `propor_*` da mudança. Uma proposta a mais custa um toque do dono; uma mudança que ele não pediu custa a confiança dele.
 
 ## Como ler a autonomia
 
@@ -40,7 +40,7 @@ Quando um limite existe, prefira propor em passos que caibam nele (por exemplo, 
 
 ## Por que uma proposta ficou esperando o dono
 
-`propor_mudanca` devolve o resultado. Quando a proposta não foi aplicada, o motivo vem junto:
+Cada ferramenta `propor_*` devolve o resultado. Quando a proposta não foi aplicada, o motivo vem junto:
 
 | Motivo | O que dizer ao dono |
 |---|---|
