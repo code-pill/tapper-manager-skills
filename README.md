@@ -42,17 +42,6 @@ gemini extensions install https://github.com/code-pill/tapper-manager-skills
 
 A extensão traz o servidor MCP da Tapper, as skills e o `GEMINI.md` com as regras comuns.
 
-## Para quem mantém
-
-```
-python3 -m unittest scripts/test_check.py
-python3 scripts/check.py --tools ../mcp-server/src/tools/mod.rs
-```
-
-A checagem confere o formato de cada skill e se toda ferramenta citada existe no servidor MCP.
-
-As regras comuns ficam em `references/regras-do-gerente.md` e cada skill leva uma cópia em `skills/<nome>/references/`, para a skill funcionar sozinha em qualquer plataforma. Depois de mudar as regras, rode `scripts/sync_rules.sh`; a checagem falha se alguma cópia ficar diferente.
-
 ## Licença
 
 MIT.
