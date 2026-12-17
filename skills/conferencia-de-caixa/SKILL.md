@@ -30,7 +30,7 @@ Leia antes as regras comuns: [regras do gerente](references/regras-do-gerente.md
 
 1. **Dia e loja.** Se o dono não disse o dia, deixe o padrão da ferramenta e diga qual dia está olhando. Com mais de uma loja, pergunte qual.
 2. **O que falta.** Peça a foto do relatório de cada maquininha, ou a planilha, ou os valores digitados. Se o dono só quer saber como foi o caixa, siga sem valores.
-3. **Primeira chamada, sem valores.** Chame `reconcile_cashier` só com o dia e a loja. Ela devolve a chave de cada `grupo` (por exemplo `balcao`, `motoboy:<id>`, pix_chave, `online`, entrega_sem_motoboy) e o forma_id de cada forma de pagamento.
+3. **Primeira chamada, sem valores.** Chame `reconcile_cashier` só com o dia e a loja. Ela devolve a chave de cada `grupo` (chaves como balcao, motoboy:<id>, pix_chave, online, entrega_sem_motoboy) e o forma_id de cada forma de pagamento.
 4. **Ler a foto e mostrar.** Antes de comparar, mostre ao dono os números que leu, com o grupo de cada um: "Maquininha do motoboy A: débito 100,00, crédito 50,00". Se um nome da foto não casar com clareza com um grupo, pergunte.
 5. **Segunda chamada, com os valores.** Passe tudo em valores_informados, cada valor com o `grupo` e o forma_id da primeira chamada. Com mais de um caixa, informe também o caixa_id. Sem caixa_id e sem `grupo`, o valor é comparado com o total do dia. Um `grupo` que o caixa não tem é recusado, com a lista dos válidos: use a lista e tente de novo.
 6. **Responder** no formato abaixo.
@@ -40,6 +40,7 @@ Leia antes as regras comuns: [regras do gerente](references/regras-do-gerente.md
 - Uma tabela por caixa: grupo, forma, sistema, maquininha, diferença e situação (bateu, arredondamento, faltou, sobrou).
 - A gaveta: esperado, contado e diferença.
 - Os pedidos dos grupos com diferença: hora, valor e número. A ferramenta só traz pedidos dos grupos que não bateram.
+- Se o dono informou só totais do dia e uma forma não bateu, os grupos que têm essa forma também vêm com os pedidos.
 - A causa mais provável.
 - O próximo passo, uma coisa só.
 
@@ -63,18 +64,18 @@ Leia antes as regras comuns: [regras do gerente](references/regras-do-gerente.md
 
 Dono: "O caixa do dia 10 deu negativo. Mando as fotos das maquininhas."
 
-1. Primeira chamada de `reconcile_cashier` com `dia: 2026-01-10`. Voltam os grupos do caixa do balcão e o forma_id de débito e de crédito.
-2. Números lidos da foto, mostrados ao dono: "Maquininha do balcão: débito 40,00, crédito 70,00. Confere?". Ele confirma.
-3. Segunda chamada com `valores_informados: [{caixa_id, grupo: "balcao", forma_id: <débito>, valor: "40,00"}, {caixa_id, grupo: "balcao", forma_id: <crédito>, valor: "70,00"}]`.
+1. Primeira chamada de reconcile_cashier com dia 2026-01-10. Voltam os grupos (balcao e um motoboy) e o forma_id de débito.
+2. Números lidos da foto, mostrados ao dono: "Maquininha do balcão: débito 0,00. Maquininha do motoboy A: débito 230,00. Confere?". Ele confirma.
+3. Segunda chamada com valores_informados: balcao débito "0,00" e o grupo do motoboy A débito "230,00", cada um com caixa_id e forma_id.
 4. Resposta:
 
-| Balcão | Sistema | Maquininha | Diferença | Situação |
-|---|---|---|---|---|
-| Débito | R$ 130,00 | R$ 40,00 | -R$ 90,00 | faltou |
-| Crédito | R$ 90,00 | R$ 70,00 | -R$ 20,00 | faltou |
+| Grupo | Forma | Sistema | Maquininha | Diferença | Situação |
+|---|---|---|---|---|---|
+| Balcão | Débito | R$ 130,00 | R$ 0,00 | -R$ 130,00 | faltou |
+| Motoboy A | Débito | R$ 100,00 | R$ 230,00 | +R$ 130,00 | sobrou |
 
-Gaveta: esperado R$ 200,00, contado R$ 200,00, sem diferença. Os motoboys e o Pix na conta bateram.
+Gaveta: esperado R$ 200,00, contado R$ 200,00, sem diferença. O resto bateu.
 
-Pedidos do balcão para olhar: #5 às 19h12 (R$ 52,00 no débito), #8 às 20h03 (R$ 78,00 no débito), #11 às 21h30 (R$ 20,00 no crédito).
+Pedidos do balcão: #5 às 19h12 (R$ 52,00) e #8 às 20h03 (R$ 78,00), somando R$ 130,00. Pedidos do motoboy A: #7 às 19h40 (R$ 60,00) e #9 às 20h15 (R$ 40,00), somando R$ 100,00.
 
-"A falta está só no balcão, nas duas formas, e a gaveta fechou certa. A causa mais provável é cobrança em outra maquininha: o aviso da ferramenta diz que a diferença se compensa entre grupos. Confira se esses três pedidos foram cobrados na maquininha de algum motoboy. Se puder, mande o extrato dessa maquininha e procure os valores exatos R$ 52,00, R$ 78,00 e R$ 20,00 perto desses horários."
+"O que faltou no balcão sobrou no motoboy A, com o mesmo valor, R$ 130,00. A causa mais provável é que os pedidos #5 e #8 foram cobrados na maquininha do motoboy A. Nenhum dinheiro parece ter se perdido. No extrato dessa maquininha, procure por duas cobranças de débito, de R$ 52,00 e R$ 78,00, perto das 19h12 e das 20h03."
