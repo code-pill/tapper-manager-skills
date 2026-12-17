@@ -16,6 +16,7 @@ O assistente usa as ferramentas do servidor MCP da Tapper (`https://mcp.tapper.c
 | `clientes-e-retorno` | Quem parou de pedir e como trazer de volta. |
 | `estoque-e-compras` | Estoque de revenda e por ficha técnica, contagem, perdas e compras. |
 | `qualidade-da-operacao` | Cancelamentos e atrasos que custam dinheiro e reputação. |
+| `conferencia-de-caixa` | Confere o fechamento do caixa com o relatório das maquininhas, grupo por grupo, e mostra quais pedidos olhar. |
 
 As regras comuns a todas estão em [`references/regras-do-gerente.md`](references/regras-do-gerente.md).
 

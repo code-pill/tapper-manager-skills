@@ -46,6 +46,7 @@ Para um assunto só (preço, promoção, estoque…), a skill da área vai mais 
    - `cancellations_report` e `operations_report` dos últimos 30 dias;
    - `inactive_customers`;
    - `ver_estoque` com a visão acabando, se a loja usa estoque.
+   - caixas da semana com diferença no fechamento (`list_cashiers`); se houver, ou se o dono falar de caixa, siga a skill `conferencia-de-caixa`.
 6. **Margem.** Entram como candidatos às 3 ações: prato que dá prejuízo, CMV da loja acima de 35% e prato cujo custo passou do topo da meta do canal. A meta é CMV de 33% a 35% na loja (skill `precos-e-margem`). Ranqueie pelo lucro em reais por mês que a correção traz, tirado de `simular_preco`. Diga quanto das vendas tem custo conhecido; com pouco custo conhecido, a ação mais útil pode ser montar a ficha dos pratos que mais vendem.
 7. **Travas de reputação.** Se o cancelamento ou o atraso estiverem altos, a primeira ação é resolver a operação (skill `qualidade-da-operacao`), não promoção.
 8. **Escolha no máximo 3 ações.** Ordene pelo lucro estimado em reais por mês. Respeite o foco do momento quando houver. Para cada uma:

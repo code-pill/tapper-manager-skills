@@ -104,6 +104,11 @@ class CheckTest(unittest.TestCase):
         errors = self.errors()
         self.assertTrue(any("Sem custo definido a margem desse item é desconhecida" in e for e in errors), errors)
 
+    def test_rejects_cashier_skill_without_no_blame_rule(self):
+        self.write("conferencia-de-caixa", skill("conferencia-de-caixa", "Conferência do caixa da loja.", "Leia `ver_gerente`."))
+        errors = self.errors()
+        self.assertTrue(any("Nunca aponte uma pessoa" in e for e in errors), errors)
+
     def test_rejects_manager_skill_without_routine(self):
         self.write("gerente-da-loja", skill("gerente-da-loja", "Revisão da loja.", "Leia `ver_gerente`."))
         errors = self.errors()

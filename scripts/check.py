@@ -38,6 +38,7 @@ REQUIRED = {
         "passe no `propor_cupom` também inativo_dias: 30",
     ],
     "qualidade-da-operacao": ["não mostra o tempo de entrega por hora"],
+    "conferencia-de-caixa": ["Nunca aponte uma pessoa", "mostre ao dono os números que leu", "não passam pela maquininha"],
     "saude-financeira": [
         "Grave sempre os dois campos",
         "## Cadastro fiscal e imposto pago a mais",
