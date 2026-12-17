@@ -52,6 +52,7 @@ Leia antes as regras comuns: [regras do gerente](references/regras-do-gerente.md
 - Diferença de até R$ 0,05 é arredondamento. Diga isso e siga.
 - Não faça conta de diferença por conta própria. Use a diferença que a ferramenta devolve, da gaveta e de cada forma.
 - Dinheiro se confere pela gaveta (esperado x contado), não vai em valores_informados. A ferramenta recusa dinheiro ali.
+- A gaveta já trata a sangria de fechamento, seja a loja que conta o dinheiro antes dela ou depois. Nunca refaça essa conta: use esperado, contado e diferença como vêm e, se a gaveta trouxer observacao, repita ao dono.
 - Situação nao_informado quer dizer que o dono não mandou o valor daquela forma naquele grupo. Nunca diga que bateu: diga que não foi conferido.
 - sem_caixa são pagamentos do dia já confirmados que não passaram por nenhum caixa, como pedidos do site ou pagos online. Pedido ainda não finalizado ou aguardando pagamento não aparece aí. Eles não entram em nenhum grupo. Se um Pix na conta ou um Pago online sobrou, esses pedidos podem explicar.
 - divergencias são pedidos editados depois da venda (forma trocada ou valor mudado) ou vendidos em outro caixa. Cada um traz o motivo: "forma trocada depois da venda" aparece mesmo com o mesmo valor no caixa e nos pagamentos (por exemplo, vendido em dinheiro e depois trocado para cartão); "valor diferente" quando o valor mudou ou o pedido foi vendido em outro caixa. Liste cada um pelo número, com o motivo.
