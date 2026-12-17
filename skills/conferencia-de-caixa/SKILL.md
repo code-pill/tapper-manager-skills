@@ -23,7 +23,7 @@ Leia antes as regras comuns: [regras do gerente](references/regras-do-gerente.md
   - loja_id, obrigatório quando o dono tem mais de uma loja;
   - caixa_id, para olhar um caixa só;
   - valores_informados: lista de `{caixa_id, grupo, forma_id, valor}`. O `valor` vai em reais ("36,90", "R$ 36,90" ou 36.9).
-- `list_cashiers`: caixas abertos e fechados do período, com a diferença de cada fechamento.
+- `list_cashiers`: lista os caixas abertos e fechados do período, para achar o caixa_id e os dias. Ela não traz a diferença: a diferença da gaveta vem do `reconcile_cashier` (gaveta, diferença).
 - `get_cashier`: detalhe de um caixa.
 
 ## Passo a passo
@@ -32,15 +32,17 @@ Leia antes as regras comuns: [regras do gerente](references/regras-do-gerente.md
 2. **O que falta.** Peça a foto do relatório de cada maquininha, ou a planilha, ou os valores digitados. Se o dono só quer saber como foi o caixa, siga sem valores.
 3. **Primeira chamada, sem valores.** Chame `reconcile_cashier` só com o dia e a loja. Ela devolve a chave de cada `grupo` (chaves como balcao, motoboy:<id>, pix_chave, online, entrega_sem_motoboy) e o forma_id de cada forma de pagamento.
 4. **Ler a foto e mostrar.** Antes de comparar, mostre ao dono os números que leu, com o grupo de cada um: "Maquininha do motoboy A: débito 100,00, crédito 50,00". Se um nome da foto não casar com clareza com um grupo, pergunte.
-5. **Segunda chamada, com os valores.** Passe tudo em valores_informados, cada valor com o `grupo` e o forma_id da primeira chamada. Com mais de um caixa, informe também o caixa_id. Sem caixa_id e sem `grupo`, o valor é comparado com o total do dia. Um `grupo` que o caixa não tem é recusado, com a lista dos válidos: use a lista e tente de novo.
+5. **Segunda chamada, com os valores.** Passe tudo em valores_informados, cada valor com o `grupo` e o forma_id da primeira chamada. Com mais de um caixa, informe também o caixa_id. Sem caixa_id e sem `grupo`, o valor é comparado com o total do dia. Um `grupo` que o caixa não tem é recusado, com a lista dos válidos: use a lista e tente de novo. Dinheiro não vai em valores_informados: ele se confere pela gaveta.
 6. **Responder** no formato abaixo.
 
 ## Como responder
 
-- Uma tabela por caixa: grupo, forma, sistema, maquininha, diferença e situação (bateu, arredondamento, faltou, sobrou).
+- Uma tabela por caixa: grupo, forma, sistema, maquininha, diferença e situação (bateu, arredondamento, faltou, sobrou, nao_informado).
 - A gaveta: esperado, contado e diferença.
 - Os pedidos dos grupos com diferença: hora, valor e número. A ferramenta só traz pedidos dos grupos que não bateram.
 - Se o dono informou só totais do dia e uma forma não bateu, os grupos que têm essa forma também vêm com os pedidos.
+- Se vier o bloco sem_caixa, mostre os pedidos dele à parte (veja as regras).
+- Se vier divergencias num caixa, liste esses pedidos pelo número.
 - A causa mais provável.
 - O próximo passo, uma coisa só.
 
@@ -48,6 +50,11 @@ Leia antes as regras comuns: [regras do gerente](references/regras-do-gerente.md
 
 - Nunca aponte uma pessoa. Fale de pedido e de maquininha, não de funcionário, motoboy ou atendente.
 - Diferença de até R$ 0,05 é arredondamento. Diga isso e siga.
+- Não faça conta de diferença por conta própria. Use a diferença que a ferramenta devolve, da gaveta e de cada forma.
+- Dinheiro se confere pela gaveta (esperado x contado), não vai em valores_informados. A ferramenta recusa dinheiro ali.
+- Situação nao_informado quer dizer que o dono não mandou o valor daquela forma naquele grupo. Nunca diga que bateu: diga que não foi conferido.
+- sem_caixa são pagamentos do dia finalizados sem caixa, como pedidos do site ou pagos online. Eles não entram em nenhum grupo. Se um Pix na conta ou um Pago online sobrou, esses pedidos podem explicar.
+- divergencias são pedidos em que o caixa e os pagamentos não batem: em geral, pedido editado depois de pago (forma ou valor trocado) ou vendido em outro caixa. Liste cada um pelo número.
 - Causas comuns, nesta ordem:
   1. a cobrança passou em outra maquininha, outro caixa ou outro motoboy;
   2. a forma lançada no sistema é diferente da cobrada (débito, crédito ou Pix);
@@ -74,7 +81,7 @@ Dono: "O caixa do dia 10 deu negativo. Mando as fotos das maquininhas."
 | Balcão | Débito | R$ 130,00 | R$ 0,00 | -R$ 130,00 | faltou |
 | Motoboy A | Débito | R$ 100,00 | R$ 230,00 | +R$ 130,00 | sobrou |
 
-Gaveta: esperado R$ 200,00, contado R$ 200,00, sem diferença. O resto bateu.
+Gaveta: esperado R$ 200,00, contado R$ 200,00, sem diferença.
 
 Pedidos do balcão: #5 às 19h12 (R$ 52,00) e #8 às 20h03 (R$ 78,00), somando R$ 130,00. Pedidos do motoboy A: #7 às 19h40 (R$ 60,00) e #9 às 20h15 (R$ 40,00), somando R$ 100,00.
 
