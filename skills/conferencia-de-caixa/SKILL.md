@@ -42,7 +42,7 @@ Leia antes as regras comuns: [regras do gerente](references/regras-do-gerente.md
 - Os pedidos dos grupos com diferença: hora, valor e número. A ferramenta só traz pedidos dos grupos que não bateram.
 - Se o dono informou só totais do dia e uma forma não bateu, os grupos que têm essa forma também vêm com os pedidos.
 - Se vier o bloco sem_caixa, mostre os pedidos dele à parte (veja as regras).
-- Se vier divergencias num caixa, liste esses pedidos pelo número.
+- Se vier divergencias num caixa, liste esses pedidos pelo número e o motivo.
 - A causa mais provável.
 - O próximo passo, uma coisa só.
 
@@ -53,8 +53,8 @@ Leia antes as regras comuns: [regras do gerente](references/regras-do-gerente.md
 - Não faça conta de diferença por conta própria. Use a diferença que a ferramenta devolve, da gaveta e de cada forma.
 - Dinheiro se confere pela gaveta (esperado x contado), não vai em valores_informados. A ferramenta recusa dinheiro ali.
 - Situação nao_informado quer dizer que o dono não mandou o valor daquela forma naquele grupo. Nunca diga que bateu: diga que não foi conferido.
-- sem_caixa são pagamentos do dia finalizados sem caixa, como pedidos do site ou pagos online. Eles não entram em nenhum grupo. Se um Pix na conta ou um Pago online sobrou, esses pedidos podem explicar.
-- divergencias são pedidos em que o caixa e os pagamentos não batem: em geral, pedido editado depois de pago (forma ou valor trocado) ou vendido em outro caixa. Liste cada um pelo número.
+- sem_caixa são pagamentos do dia já confirmados que não passaram por nenhum caixa, como pedidos do site ou pagos online. Pedido ainda não finalizado ou aguardando pagamento não aparece aí. Eles não entram em nenhum grupo. Se um Pix na conta ou um Pago online sobrou, esses pedidos podem explicar.
+- divergencias são pedidos editados depois da venda (forma trocada ou valor mudado) ou vendidos em outro caixa. Cada um traz o motivo: "forma trocada depois da venda" aparece mesmo com o mesmo valor no caixa e nos pagamentos (por exemplo, vendido em dinheiro e depois trocado para cartão); "valor diferente" quando o valor mudou ou o pedido foi vendido em outro caixa. Liste cada um pelo número, com o motivo.
 - Causas comuns, nesta ordem:
   1. a cobrança passou em outra maquininha, outro caixa ou outro motoboy;
   2. a forma lançada no sistema é diferente da cobrada (débito, crédito ou Pix);
