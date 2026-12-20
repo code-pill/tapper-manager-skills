@@ -14,7 +14,7 @@ O assistente usa as ferramentas do servidor MCP da Tapper (`https://mcp.tapper.c
 | `performance-do-cardapio` | O que vende e dá lucro, destaques, adicionais, combos, textos e fotos. |
 | `promocoes-e-cupons` | Quando fazer promoção, cupom ou combo, e se valeu a pena. |
 | `clientes-e-retorno` | Quem parou de pedir e como trazer de volta. |
-| `estoque-e-compras` | Estoque de revenda e por ficha técnica, contagem, perdas e compras. |
+| `estoque-e-compras` | Estoque de revenda e por ficha técnica, contagem, perdas, compras e notas fiscais de compra. |
 | `qualidade-da-operacao` | Cancelamentos e atrasos que custam dinheiro e reputação. |
 | `conferencia-de-caixa` | Confere o fechamento do caixa com o relatório das maquininhas, grupo por grupo, e mostra quais pedidos olhar. |
 
