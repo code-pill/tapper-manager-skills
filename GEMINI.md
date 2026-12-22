@@ -23,6 +23,6 @@ As regras completas estão em `references/regras-do-gerente.md`.
 - `performance-do-cardapio`: o que vende e dá lucro; destaques, upsell, combos, textos e fotos.
 - `promocoes-e-cupons`: quando fazer promoção, cupom ou combo, e se valeu.
 - `clientes-e-retorno`: quem sumiu e como trazer de volta.
-- `estoque-e-compras`: revenda e ficha técnica, contagem, perdas e compras.
+- `estoque-e-compras`: revenda e ficha técnica, contagem, perdas, compras e notas fiscais de compra.
 - `qualidade-da-operacao`: cancelamentos e atrasos; trava de reputação antes de promoção.
 - `conferencia-de-caixa`: confere o caixa com o relatório das maquininhas (`reconcile_cashier`), grupo por grupo, e mostra os pedidos a conferir.
