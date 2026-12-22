@@ -69,7 +69,7 @@ O dono só entrega a nota; o trabalho pesado é seu. Uma nota é uma compra inte
 4. **Linha que não é estoque** (gás, limpeza, serviço, embalagem que ninguém conta) vai para o financeiro como despesa, na categoria certa. Linha que não interessa fica de fora (ignorar).
 5. **Pagamento:** se a nota não diz como foi paga, pergunte ao dono se já pagou (quando e como) ou se vai pagar depois (quando). Se a importação mostrar despesas já lançadas que podem ser o boleto desta nota, pergunte antes de vincular.
 6. **Sempre simule** `lancar_nota_de_compra`, mostre ao dono o que vai entrar e só lance depois do sim. Se faltou mercadoria, diga o que faltou, o valor e de qual fornecedor cobrar. Depois diga quais itens novos ficaram para revisar no painel e chame `ver_margem` com a visão custo_subindo, como numa compra.
-7. **Nota lançada errada:** estorne a nota com `estornar_nota_de_compra`, não o lançamento de estoque. Nota repetida não se lança duas vezes: mostre a anterior com `listar_notas_de_compra`.
+7. **Nota lançada errada:** estorne a nota com `estornar_nota_de_compra`, não o lançamento de estoque. Se o dono só percebeu a falta depois de lançar, é o mesmo caminho: estorne, importe de novo e lance com o que chegou. Nota repetida não se lança duas vezes: mostre a anterior com `listar_notas_de_compra`.
 
 ## Compra, contagem e perda
 
