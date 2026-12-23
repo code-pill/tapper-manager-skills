@@ -1,6 +1,6 @@
 {
   "name": "tapper-manager",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Gerente de IA da sua loja na Tapper: skills de gestão (lucro, cardápio, preços, promoções, clientes, estoque, finanças).",
   "author": {"name": "Tapper"},
   "license": "MIT",
