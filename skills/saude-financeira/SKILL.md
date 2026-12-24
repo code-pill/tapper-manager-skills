@@ -77,7 +77,7 @@ O ajuste fiscal sempre espera a aprovação do dono, em toda proposta, mesmo com
 
 Certificado, senha do certificado e CSC ficam com o dono no painel, em Configurações > Lojas > Fiscal. Não peça nem escreva esses dados na conversa.
 
-**Virada de 2027:** a partir de 01/01/2027 a bebida monofásica perde o desconto de PIS/COFINS e o ICMS-ST continua. A estimativa já separa as vendas de antes e de depois dessa data.
+**Virada de 2027:** a partir de 01/03/2027, quando começa a CBS (data adiada pelo STF em 21/12/2026, ainda sujeita ao plenário), a bebida monofásica perde o desconto de PIS/COFINS e o ICMS-ST continua. A estimativa já separa as vendas de antes e de depois dessa data.
 
 Loja fora do Simples Nacional: os modelos da Tapper não cobrem; indique o contador.
 
